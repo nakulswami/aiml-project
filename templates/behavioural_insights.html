@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+{% block title %}Behavioural Insights · FraudShield AI{% endblock %}
+{% block topbar %}Behavioural Insights{% endblock %}
+
+{% block content %}
+{% set customer_rows = customers %}
+{% set all_freq = behaviour.get('indicator_frequency_all', {}) %}
+{% set fraud_freq = behaviour.get('indicator_frequency_fraud', {}) %}
+{% set all_values = all_freq.values()|list %}
+{% set fraud_values = fraud_freq.values()|list %}
+{% set all_max = (all_values|max) if all_values else 1 %}
+{% set fraud_max = (fraud_values|max) if fraud_values else 1 %}
+{% set indicator_names = {
+    'amount': 'Amount deviation',
+    'hour': 'Unusual transaction time',
+    'merchant': 'Unfamiliar merchant',
+    'location': 'Unfamiliar location',
+    'distance': 'Distance from home',
+    'category': 'Unusual category',
+    'velocity': 'Transaction velocity'
+} %}
+
+<div class="page-head">
+    <div>
+        <div class="eyebrow">Behavioural analytics</div>
+        <h1>Customer behaviour & deviations</h1>
+        <p class="subtitle">
+            Each customer has an interpretable baseline built from the training split:
+            amount, time-of-day, merchant, location, distance and velocity. The test set is
+            compared with that baseline to show which deviations actually fire.
+        </p>
+    </div>
+    <div class="head-actions">
+        <a class="btn btn-ghost" href="{{ url_for('model_insights') }}">Model report</a>
+        <a class="btn btn-primary" href="{{ url_for('analyze') }}">Score a transaction</a>
+    </div>
+</div>
+
+<div class="grid grid-4 mb-3">
+    <div class="card kpi">
+        <div class="kpi-label">Customer profiles</div>
+        <div class="kpi-value">{{ customer_rows|length }}</div>
+        <div class="kpi-foot">Built from training transactions</div>
+    </div>
+    <div class="card kpi blue">
+        <div class="kpi-label">Test rows compared</div>
+        <div class="kpi-value">{{ behaviour.get('rows_with_history', 0)|num }}</div>
+        <div class="kpi-foot">Rows with usable history</div>
+    </div>
+    <div class="card kpi amber">
+        <div class="kpi-label">Mean deviation score</div>
+        <div class="kpi-value">{{ '%.1f'|format(behaviour.get('mean_behaviour_score', 0)) }}</div>
+        <div class="kpi-foot">All test transactions</div>
+    </div>
+    <div class="card kpi coral">
+        <div class="kpi-label">Mean score · fraud</div>
+        <div class="kpi-value">{{ '%.1f'|format(behaviour.get('mean_behaviour_score_fraud', 0)) }}</div>
+        <div class="kpi-foot">Descriptive, not a classifier</div>
+    </div>
+</div>
+
+<div class="grid grid-2 mb-3">
+    <div class="card">
+        <div class="card-head">
+            <div>
+                <h2>Which indicators fire?</h2>
+                <p>All test transactions versus known frauds.</p>
+            </div>
+            <span class="pill pill-muted">{{ behaviour.get('test_rows', 0)|num }} rows</span>
+        </div>
+        <div class="table-wrap">
+            <table class="data">
+                <thead><tr><th>Indicator</th><th>All rows</th><th>Fraud rows</th></tr></thead>
+                <tbody>
+                    {% for code, label in indicator_names.items() %}
+                    <tr>
+                        <td><strong>{{ label }}</strong></td>
+                        <td style="min-width: 140px;">
+                            <div class="flex">
+                                <span class="tiny" style="width: 32px;">{{ all_freq.get(code, 0)|num }}</span>
+                                <div class="bar" style="flex: 1;"><span style="width: {{ (all_freq.get(code, 0) / all_max * 100)|round(1) }}%"></span></div>
+                            </div>
+                        </td>
+                        <td style="min-width: 140px;">
+                            <div class="flex">
+                                <span class="tiny" style="width: 32px;">{{ fraud_freq.get(code, 0)|num }}</span>
+                                <div class="bar coral" style="flex: 1;"><span style="width: {{ (fraud_freq.get(code, 0) / fraud_max * 100)|round(1) }}%"></span></div>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="form-note">
+            Counts are descriptive. An indicator is a review signal, not a fraud label.
+            Fraud rows are rare, so compare the two columns by pattern rather than raw volume.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-head">
+            <div>
+                <h2>Indicator definitions</h2>
+                <p>Transparent weights used inside the behavioural score.</p>
+            </div>
+        </div>
+        <div class="kv"><span>Amount vs prior average / z-score</span><strong>30%</strong></div>
+        <div class="kv"><span>Time-of-day vs typical window</span><strong>15%</strong></div>
+        <div class="kv"><span>City / state familiarity</span><strong>20%</strong></div>
+        <div class="kv"><span>Distance from home vs p95</span><strong>15%</strong></div>
+        <div class="kv"><span>Merchant familiarity</span><strong>10%</strong></div>
+        <div class="kv"><span>24-hour velocity</span><strong>5%</strong></div>
+        <div class="kv"><span>Merchant-category familiarity</span><strong>5%</strong></div>
+        <div class="callout mt-3">
+            The behavioural layer is rule-based and interpretable. It never overrides the
+            supervised model; it contributes 25% of the final review-priority score.
+        </div>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-head">
+        <div>
+            <h2>Customers by mean behavioural deviation</h2>
+            <p>Top 25 profiles on the test set; click a row to inspect the baseline.</p>
+        </div>
+        <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input class="input" id="customerSearch" type="search" placeholder="Search customer, city or state…">
+        </div>
+    </div>
+    {% if customer_rows %}
+    <div class="table-wrap">
+        <table class="data">
+            <thead>
+                <tr><th>Customer</th><th>Home</th><th>Profile txns</th><th>Test txns</th><th>Test frauds</th><th>Mean deviation</th><th>Max</th><th></th></tr>
+            </thead>
+            <tbody>
+                {% for customer in customer_rows[:25] %}
+                <tr data-customer-row>
+                    <td class="mono">{{ customer.customer_id }}</td>
+                    <td>{{ customer.home_city }}, {{ customer.home_state }}</td>
+                    <td>{{ customer.profile_transactions|num }}</td>
+                    <td>{{ customer.test_transactions|num }}</td>
+                    <td>{{ customer.test_frauds|num }}</td>
+                    <td style="min-width: 130px;">
+                        <div class="flex">
+                            <strong style="width: 34px;">{{ '%.1f'|format(customer.mean_behaviour_score) }}</strong>
+                            <div class="bar amber" style="flex: 1;"><span style="width: {{ customer.mean_behaviour_score }}%"></span></div>
+                        </div>
+                    </td>
+                    <td>{{ '%.1f'|format(customer.max_behaviour_score) }}</td>
+                    <td><a class="btn btn-ghost btn-sm" href="{{ url_for('behavioural_insights', customer=customer.customer_id) }}">Profile</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty">
+        <strong>Customer-level behaviour summary not found</strong>
+        Re-run <span class="mono">python -m scripts.run_pipeline</span> to regenerate it.
+    </div>
+    {% endif %}
+</div>
+
+{% if selected_profile %}
+<div class="card">
+    <div class="card-head">
+        <div>
+            <h2>Profile · <span class="mono">{{ selected_profile.get('customer_id') }}</span></h2>
+            <p>{{ selected_profile.get('home_city') }}, {{ selected_profile.get('home_state') }} ·
+               {{ selected_profile.get('transaction_count', 0)|num }} historical transactions</p>
+        </div>
+        <span class="pill pill-teal">Baseline snapshot</span>
+    </div>
+    <div class="grid grid-3">
+        <div>
+            <h3 style="font-size: 12px;" class="mb-2">Amount behaviour</h3>
+            <div class="kv"><span>Average</span><strong>{{ selected_profile.get('avg_amount', 0)|money }}</strong></div>
+            <div class="kv"><span>Median</span><strong>{{ selected_profile.get('median_amount', 0)|money }}</strong></div>
+            <div class="kv"><span>90th percentile</span><strong>{{ selected_profile.get('p90_amount', 0)|money }}</strong></div>
+            <div class="kv"><span>99th percentile</span><strong>{{ selected_profile.get('p99_amount', 0)|money }}</strong></div>
+            <div class="kv"><span>Maximum</span><strong>{{ selected_profile.get('max_amount', 0)|money }}</strong></div>
+        </div>
+        <div>
+            <h3 style="font-size: 12px;" class="mb-2">Timing & distance</h3>
+            <div class="kv"><span>Average hour</span><strong>{{ selected_profile.get('avg_hour', 0) }}:00</strong></div>
+            <div class="kv"><span>Typical window</span><strong>{{ selected_profile.get('typical_hour_start', 0) }}:00–{{ selected_profile.get('typical_hour_end', 0) }}:00</strong></div>
+            <div class="kv"><span>Night share</span><strong>{{ selected_profile.get('night_share', 0)|pct(1) }}</strong></div>
+            <div class="kv"><span>Average distance</span><strong>{{ selected_profile.get('avg_distance_km', 0) }} km</strong></div>
+            <div class="kv"><span>95th percentile distance</span><strong>{{ selected_profile.get('p95_distance_km', 0) }} km</strong></div>
+            <div class="kv"><span>Avg txns / day</span><strong>{{ selected_profile.get('avg_txns_per_day', 0) }}</strong></div>
+        </div>
+        <div>
+            <h3 style="font-size: 12px;" class="mb-2">Familiarity</h3>
+            <div class="tiny muted mb-1">Top merchants</div>
+            {% for name, share in (selected_profile.get('merchants', {}).items()|list)[:4] %}
+            <div class="kv"><span>{{ name }}</span><strong>{{ share|pct(1) }}</strong></div>
+            {% endfor %}
+            <div class="tiny muted mb-1 mt-2">Top categories</div>
+            {% for name, share in (selected_profile.get('categories', {}).items()|list)[:4] %}
+            <div class="kv"><span>{{ name }}</span><strong>{{ share|pct(1) }}</strong></div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="card">
+    <div class="empty">
+        <strong>Select a customer profile</strong>
+        Choose any row above to inspect the customer's amount, timing, distance and merchant baseline.
+    </div>
+</div>
+{% endif %}
+{% endblock %}

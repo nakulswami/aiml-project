@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · FraudShield AI{% endblock %}
+{% block topbar %}Error {{ code }}{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 620px; margin: 40px auto; text-align: center; padding: 48px 30px;">
+    <div class="eyebrow" style="justify-content: center;">Error {{ code }}</div>
+    <h1 style="font-size: 28px;">{{ title }}</h1>
+    <p class="subtitle" style="margin: 10px auto 0; max-width: 430px;">{{ message }}</p>
+    <div class="flex" style="justify-content: center; margin-top: 22px;">
+        <a class="btn btn-primary" href="{{ url_for('overview') }}">Back to overview</a>
+        <a class="btn btn-ghost" href="{{ url_for('analyze') }}">Analyse a transaction</a>
+    </div>
+</div>
+{% endblock %}

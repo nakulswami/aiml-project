@@ -1,0 +1,260 @@
+{% extends "base.html" %}
+{% block title %}Overview · FraudShield AI{% endblock %}
+{% block topbar %}Overview{% endblock %}
+
+{% block content %}
+{% set data = pipeline.get('dataset', {}) %}
+{% set source = pipeline.get('source_metadata', {}) %}
+{% set best_key = metrics.get('best_model_key', pipeline.get('selected_model', '')) %}
+{% set best = best_metrics if best_metrics else metrics.get('models', {}).get(best_key, {}) %}
+
+<div class="page-head">
+    <div>
+        <div class="eyebrow">Executive overview</div>
+        <h1>Fraud operations at a glance</h1>
+        <p class="subtitle">
+            A full-stack fraud analytics prototype: public Sparkov transactions, a prior-only
+            feature pipeline, three supervised models, unsupervised anomaly detection and
+            interpretable customer behaviour baselines.
+        </p>
+    </div>
+    <div class="head-actions">
+        <a class="btn btn-ghost" href="{{ url_for('model_insights') }}">View model report</a>
+        <a class="btn btn-primary" href="{{ url_for('analyze') }}">Analyse a transaction</a>
+    </div>
+</div>
+
+{% if not pipeline %}
+<div class="callout warn mb-3">
+    <strong>Pipeline artifacts are missing.</strong> Run <span class="mono">python -m scripts.run_pipeline</span>
+    to generate the model, reports and dashboard data.
+</div>
+{% endif %}
+
+<div class="grid grid-6 mb-3">
+    <div class="card kpi">
+        <div class="kpi-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+        </div>
+        <div class="kpi-label">Transactions</div>
+        <div class="kpi-value">{{ data.get('rows', 0)|num }}</div>
+        <div class="kpi-foot">{{ data.get('customers', 0)|num }} customers</div>
+    </div>
+    <div class="card kpi coral">
+        <div class="kpi-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l8 4v5c0 4.6-3.2 8.6-8 10-4.8-1.4-8-5.4-8-10V7l8-4z"/><path d="M12 8v4M12 16h.01"/></svg>
+        </div>
+        <div class="kpi-label">Fraud rate</div>
+        <div class="kpi-value">{{ data.get('fraud_rate', 0)|pct(2) }}</div>
+        <div class="kpi-foot">{{ data.get('fraud_count', 0)|num }} frauds</div>
+    </div>
+    <div class="card kpi blue">
+        <div class="kpi-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5M4 19h16"/><path d="M7 15l3.5-4 3 2.5L20 7"/></svg>
+        </div>
+        <div class="kpi-label">Best model F1</div>
+        <div class="kpi-value">{{ best.get('f1', 0)|pct(1) }}</div>
+        <div class="kpi-foot">{{ best.get('display_name', 'Run pipeline') }}</div>
+    </div>
+    <div class="card kpi amber">
+        <div class="kpi-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+        </div>
+        <div class="kpi-label">Fraud recall</div>
+        <div class="kpi-value">{{ best.get('recall', 0)|pct(1) }}</div>
+        <div class="kpi-foot">Held-out test set</div>
+    </div>
+    <div class="card kpi">
+        <div class="kpi-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18M5 8l7-5 7 5"/><path d="M5 16l7 5 7-5"/></svg>
+        </div>
+        <div class="kpi-label">Precision</div>
+        <div class="kpi-value">{{ best.get('precision', 0)|pct(1) }}</div>
+        <div class="kpi-foot">Share of alerts that are fraud</div>
+    </div>
+    <div class="card kpi blue">
+        <div class="kpi-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        </div>
+        <div class="kpi-label">Dashboard scores</div>
+        <div class="kpi-value">{{ stats.get('total', 0)|num }}</div>
+        <div class="kpi-foot">{{ stats.get('flagged', 0)|num }} flagged for review</div>
+    </div>
+</div>
+
+<div class="grid grid-2 mb-3">
+    <div class="card">
+        <div class="card-head">
+            <div>
+                <h2>Selected model</h2>
+                <p>Chosen by 5-fold cross-validation on the training split only.</p>
+            </div>
+            <span class="pill pill-teal">{{ best.get('display_name', 'Not trained') }}</span>
+        </div>
+        <div class="flex-between wrap mb-2">
+            <div>
+                <div class="tiny muted">Selection basis</div>
+                <div class="tiny mt-1">{{ pipeline.get('selection_basis', selection.get('selection_basis', 'Run the pipeline to populate this report.')) }}</div>
+            </div>
+            <span class="pill pill-muted">Threshold {{ '%.0f'|format(model_threshold * 100) }}%</span>
+        </div>
+        <div class="signal-row">
+            <div class="signal-head"><strong>F1 score (fraud class)</strong><span>{{ best.get('f1', 0)|pct(2) }}</span></div>
+            <div class="bar"><span style="width: {{ (best.get('f1', 0) * 100)|round(1) }}%"></span></div>
+        </div>
+        <div class="signal-row">
+            <div class="signal-head"><strong>Recall</strong><span>{{ best.get('recall', 0)|pct(2) }}</span></div>
+            <div class="bar amber"><span style="width: {{ (best.get('recall', 0) * 100)|round(1) }}%"></span></div>
+        </div>
+        <div class="signal-row">
+            <div class="signal-head"><strong>Precision</strong><span>{{ best.get('precision', 0)|pct(2) }}</span></div>
+            <div class="bar blue"><span style="width: {{ (best.get('precision', 0) * 100)|round(1) }}%"></span></div>
+        </div>
+        <div class="signal-row">
+            <div class="signal-head"><strong>ROC-AUC</strong><span>{{ best.get('roc_auc', 0)|pct(2) }}</span></div>
+            <div class="bar violet"><span style="width: {{ (best.get('roc_auc', 0) * 100)|round(1) }}%"></span></div>
+        </div>
+        <div class="divider"></div>
+        <div class="flex-between wrap">
+            <div class="tiny muted">
+                Test rows: <strong>{{ metrics.get('test_rows', 0)|num }}</strong> ·
+                Test frauds: <strong>{{ metrics.get('test_fraud', 0)|num }}</strong>
+            </div>
+            <a class="card-link" href="{{ url_for('model_insights') }}">Full evaluation →</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-head">
+            <div>
+                <h2>Dataset provenance</h2>
+                <p>Public, reproducible and explicitly synthetic.</p>
+            </div>
+            <span class="pill pill-violet">Sparkov</span>
+        </div>
+        <div class="meta-list">
+            <div>
+                <dt>Source</dt>
+                <dd>{{ source.get('source_name', 'Sparkov synthetic credit-card transactions') }}</dd>
+            </div>
+            <div>
+                <dt>Licence</dt>
+                <dd>{{ source.get('source_license', 'Apache-2.0 (declared by mirror)') }}</dd>
+            </div>
+            <div>
+                <dt>Full source</dt>
+                <dd>{{ source.get('original_rows', 0)|num }} rows · {{ source.get('original_customers', 0)|num }} customers</dd>
+            </div>
+            <div>
+                <dt>Committed sample</dt>
+                <dd>{{ source.get('sampled_rows', data.get('rows', 0))|num }} rows · {{ source.get('sampled_customers', data.get('customers', 0))|num }} customers</dd>
+            </div>
+            <div>
+                <dt>Frauds in sample</dt>
+                <dd>{{ source.get('sampled_fraud', data.get('fraud_count', 0))|num }} ({{ source.get('sampled_fraud_rate', data.get('fraud_rate', 0))|pct(3) }})</dd>
+            </div>
+            <div>
+                <dt>Sampling</dt>
+                <dd>Customer-level, seed {{ source.get('seed', 42) }}; full history retained</dd>
+            </div>
+        </div>
+        <div class="callout mt-3">
+            The dataset is <strong>synthetic</strong>, not real bank records. Merchant names had the
+            source's universal <span class="mono">fraud_</span> prefix removed; direct identifiers
+            (name, street, ZIP, job, DOB) were dropped. Results are academic, not production evidence.
+        </div>
+        {% if source.get('source_url') %}
+        <div class="mt-2 tiny">
+            <a href="{{ source.get('source_url') }}" target="_blank" rel="noopener">Open the public source ↗</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-head">
+        <div>
+            <h2>Exploratory fraud patterns</h2>
+            <p>Class imbalance, amount behaviour, night-time concentration and category risk.</p>
+        </div>
+        <span class="pill pill-muted">{{ eda.get('rows', data.get('rows', 0))|num }} transactions</span>
+    </div>
+    <div class="chart-grid">
+        <figure class="figure">
+            <img src="{{ url_for('static', filename='images/class_distribution.png') }}" alt="Fraud versus legitimate transaction counts">
+            <figcaption>Extreme class imbalance: fraud is a small fraction of all transactions.</figcaption>
+        </figure>
+        <figure class="figure">
+            <img src="{{ url_for('static', filename='images/monthly_trend.png') }}" alt="Monthly transaction volume and fraud rate">
+            <figcaption>Monthly volume and fraud rate across the sampled period.</figcaption>
+        </figure>
+        <figure class="figure">
+            <img src="{{ url_for('static', filename='images/fraud_patterns.png') }}" alt="Fraud rate by hour and merchant category">
+            <figcaption>Fraud rate by hour of day and merchant category.</figcaption>
+        </figure>
+        <figure class="figure">
+            <img src="{{ url_for('static', filename='images/amount_distribution.png') }}" alt="Transaction amount distribution by class">
+            <figcaption>Amount distributions by class; the 99th percentile is clipped for readability.</figcaption>
+        </figure>
+    </div>
+</div>
+
+<div class="grid grid-3">
+    <div class="card span-2">
+        <div class="card-head">
+            <div>
+                <h2>Recent dashboard predictions</h2>
+                <p>Stored locally in SQLite; no external service is used.</p>
+            </div>
+            <a class="card-link" href="{{ url_for('history') }}">Open history →</a>
+        </div>
+        {% if recent %}
+        <div class="table-wrap">
+            <table class="data">
+                <thead>
+                    <tr>
+                        <th>#</th><th>Time</th><th>Customer</th><th>Amount</th>
+                        <th>Risk</th><th>Band</th><th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in recent %}
+                    <tr>
+                        <td><a href="{{ url_for('history_detail', record_id=record.id) }}">#{{ record.id }}</a></td>
+                        <td class="nowrap">{{ record.created_at|nice_datetime }}</td>
+                        <td class="mono">{{ record.customer_id }}</td>
+                        <td>{{ record.amount|money }}</td>
+                        <td>{{ '%.1f'|format(record.risk_score) }}</td>
+                        <td><span class="pill {{ record.risk_band|band_class }}">{{ record.risk_band }}</span></td>
+                        <td class="tiny">{{ record.action }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty">
+            <strong>No predictions yet</strong>
+            Score a transaction to populate the audit trail.
+            <div><a class="btn btn-primary btn-sm" href="{{ url_for('analyze') }}">Analyse a transaction</a></div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <div class="card-head">
+            <div>
+                <h2>Signal coverage</h2>
+                <p>Three complementary layers.</p>
+            </div>
+        </div>
+        <div class="kv"><span>Supervised model</span><strong>{{ best.get('display_name', 'Random Forest') }}</strong></div>
+        <div class="kv"><span>Behavioural profiles</span><strong>{{ behaviour.get('rows_with_history', 0)|num }} test rows</strong></div>
+        <div class="kv"><span>Anomaly flags (test)</span><strong>{{ anomaly.get('anomalies_flagged_test', 0)|num }}</strong></div>
+        <div class="kv"><span>Customer segments</span><strong>{{ segmentation.get('n_clusters', 4) }} exploratory</strong></div>
+        <div class="kv"><span>Features</span><strong>{{ pipeline.get('feature_summary', {}).get('total_features', 31) }}</strong></div>
+        <div class="divider"></div>
+        <a class="btn btn-ghost btn-block" href="{{ url_for('behavioural_insights') }}">Explore behavioural insights</a>
+    </div>
+</div>
+{% endblock %}

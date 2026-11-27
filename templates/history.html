@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}History · FraudShield AI{% endblock %}
+{% block topbar %}Prediction History{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <div>
+        <div class="eyebrow">Audit trail</div>
+        <h1>Prediction history</h1>
+        <p class="subtitle">
+            Every dashboard score is stored locally in SQLite with its transaction details,
+            model probability, behavioural score, anomaly percentile and final risk band.
+        </p>
+    </div>
+    <div class="head-actions">
+        <a class="btn btn-primary" href="{{ url_for('analyze') }}">New analysis</a>
+        {% if records %}
+        <form method="post" action="{{ url_for('history_clear') }}" data-confirm="Clear all prediction history? This cannot be undone.">
+            <button class="btn btn-danger" type="submit">Clear history</button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+
+<div class="grid grid-4 mb-3">
+    <div class="card kpi">
+        <div class="kpi-label">Total scores</div>
+        <div class="kpi-value">{{ stats.get('total', 0)|num }}</div>
+        <div class="kpi-foot">All stored predictions</div>
+    </div>
+    <div class="card kpi coral">
+        <div class="kpi-label">Flagged by model</div>
+        <div class="kpi-value">{{ stats.get('flagged', 0)|num }}</div>
+        <div class="kpi-foot">Probability ≥ threshold</div>
+    </div>
+    <div class="card kpi amber">
+        <div class="kpi-label">Average risk score</div>
+        <div class="kpi-value">{{ '%.1f'|format(stats.get('average_risk_score', 0)) }}</div>
+        <div class="kpi-foot">0–100 review priority</div>
+    </div>
+    <div class="card kpi blue">
+        <div class="kpi-label">Average probability</div>
+        <div class="kpi-value">{{ stats.get('average_probability', 0)|pct(1) }}</div>
+        <div class="kpi-foot">Model output</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-head">
+        <div>
+            <h2>Stored predictions</h2>
+            <p>Newest first · filter by risk band</p>
+        </div>
+        <div class="chips">
+            <a class="chip {% if not selected_band %}active{% endif %}" href="{{ url_for('history') }}">All</a>
+            {% for band in ['Low', 'Moderate', 'High', 'Critical'] %}
+            <a class="chip {% if selected_band == band %}active{% endif %}" href="{{ url_for('history', band=band) }}">{{ band }}</a>
+            {% endfor %}
+        </div>
+    </div>
+
+    {% if records %}
+    <div class="table-wrap">
+        <table class="data">
+            <thead>
+                <tr>
+                    <th>#</th><th>Scored at</th><th>Customer</th><th>Amount</th>
+                    <th>Merchant</th><th>Model</th><th>Risk</th><th>Band</th><th>Action</th><th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td><a href="{{ url_for('history_detail', record_id=record.id) }}">#{{ record.id }}</a></td>
+                    <td class="nowrap">{{ record.created_at|nice_datetime }}</td>
+                    <td class="mono">{{ record.customer_id }}</td>
+                    <td class="nowrap">{{ record.amount|money }}</td>
+                    <td>{{ record.merchant }}</td>
+                    <td class="nowrap">{{ record.fraud_probability|pct(1) }}</td>
+                    <td class="nowrap">{{ '%.1f'|format(record.risk_score) }}</td>
+                    <td><span class="pill {{ record.risk_band|band_class }}">{{ record.risk_band }}</span></td>
+                    <td class="tiny">{{ record.action }}</td>
+                    <td>
+                        <div class="table-actions">
+                            <a class="btn btn-ghost btn-sm" href="{{ url_for('history_detail', record_id=record.id) }}">View</a>
+                            <form method="post" action="{{ url_for('history_delete', record_id=record.id) }}" data-confirm="Delete record #{{ record.id }}?">
+                                <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty">
+        <strong>No predictions in this view</strong>
+        {% if selected_band %}
+            No records match the {{ selected_band }} band. <a href="{{ url_for('history') }}">Show all records</a>.
+        {% else %}
+            Score a transaction to create the first audit record.
+            <div><a class="btn btn-primary btn-sm" href="{{ url_for('analyze') }}">Analyse a transaction</a></div>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

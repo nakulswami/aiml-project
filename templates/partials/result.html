@@ -1,0 +1,200 @@
+{% set risk = result.get('risk', {}) %}
+{% set prediction = result.get('prediction', {}) %}
+{% set behaviour = result.get('behaviour', {}) %}
+{% set anomaly = result.get('anomaly', {}) %}
+{% set explanation = result.get('explanation', {}) %}
+{% set customer = result.get('customer') %}
+{% set transaction = result.get('transaction', {}) %}
+{% set gauge_color = '#b42336' if risk.get('band') == 'Critical' else ('#e5485d' if risk.get('band') == 'High' else ('#d98a17' if risk.get('band') == 'Moderate' else '#0f9f8f')) %}
+
+<div class="risk-hero">
+    <div class="risk-gauge" style="--value: {{ risk.get('score', 0) }}; --gauge-color: {{ gauge_color }};">
+        <div class="gauge-inner">
+            <div class="gauge-score">{{ '%.0f'|format(risk.get('score', 0)) }}</div>
+            <div class="gauge-label">Risk / 100</div>
+        </div>
+    </div>
+    <div class="risk-summary">
+        <div class="eyebrow">Combined risk assessment</div>
+        <h2>{{ risk.get('band', 'Unknown') }} risk</h2>
+        <p>{{ risk.get('method', '') }}</p>
+        <div class="risk-badges">
+            <span class="pill {{ risk.get('band', 'Low')|band_class }}">{{ risk.get('band', 'Unknown') }}</span>
+            <span class="pill pill-muted">Recommended: {{ risk.get('action', 'Review') }}</span>
+            {% if prediction.get('predicted_fraud') %}
+            <span class="pill pill-coral">Model flags fraud</span>
+            {% else %}
+            <span class="pill pill-teal">Model does not flag fraud</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% if risk.get('escalation') %}
+<div class="callout warn mb-3">
+    {% for note in risk.get('escalation', []) %}{{ note }}{% if not loop.last %}<br>{% endif %}{% endfor %}
+</div>
+{% endif %}
+
+<div class="grid grid-3 mb-3">
+    <div class="card card-tight">
+        <div class="tiny muted">Model probability</div>
+        <div class="flex-between mt-1">
+            <strong style="font-size: 22px;">{{ prediction.get('fraud_probability', 0)|pct(1) }}</strong>
+            <span class="pill {{ 'pill-coral' if prediction.get('predicted_fraud') else 'pill-teal' }}">
+                {{ 'Fraud' if prediction.get('predicted_fraud') else 'Legitimate' }}
+            </span>
+        </div>
+        <div class="bar coral mt-2"><span style="width: {{ (prediction.get('fraud_probability', 0) * 100)|round(1) }}%"></span></div>
+        <div class="tiny muted mt-1">{{ prediction.get('model_name', 'Model') }} · threshold {{ (prediction.get('decision_threshold', 0.5) * 100)|round(0) }}%</div>
+    </div>
+    <div class="card card-tight">
+        <div class="tiny muted">Behavioural deviation</div>
+        <div class="flex-between mt-1">
+            <strong style="font-size: 22px;">{{ '%.0f'|format(behaviour.get('score', 0)) }}</strong>
+            <span class="pill {{ 'pill-amber' if behaviour.get('has_history') else 'pill-muted' }}">
+                {{ 'Compared' if behaviour.get('has_history') else 'No baseline' }}
+            </span>
+        </div>
+        <div class="bar amber mt-2"><span style="width: {{ behaviour.get('score', 0) }}%"></span></div>
+        <div class="tiny muted mt-1">Weighted deviation from this customer's history.</div>
+    </div>
+    <div class="card card-tight">
+        <div class="tiny muted">Anomaly percentile</div>
+        <div class="flex-between mt-1">
+            <strong style="font-size: 22px;">{{ '%.0f'|format(anomaly.get('score', 0)) }}</strong>
+            <span class="pill {{ 'pill-coral' if anomaly.get('flagged') else 'pill-muted' }}">
+                {{ 'Unusual' if anomaly.get('flagged') else 'Typical' }}
+            </span>
+        </div>
+        <div class="bar violet mt-2"><span style="width: {{ anomaly.get('score', 0) }}%"></span></div>
+        <div class="tiny muted mt-1">Isolation Forest, calibrated against training data.</div>
+    </div>
+</div>
+
+<div class="grid grid-2 mb-3">
+    <div class="card">
+        <div class="card-head">
+            <div>
+                <h2>Transaction details</h2>
+                <p>Values used for this score.</p>
+            </div>
+            <span class="pill pill-blue">{{ transaction.get('merchant_category', '') }}</span>
+        </div>
+        <div class="meta-list">
+            <div><dt>Customer</dt><dd class="mono">{{ transaction.get('customer_id', '-') }}</dd></div>
+            <div><dt>Timestamp</dt><dd>{{ transaction.get('timestamp', '-')|nice_datetime }}</dd></div>
+            <div><dt>Amount</dt><dd>{{ transaction.get('amount', 0)|money }}</dd></div>
+            <div><dt>Merchant</dt><dd>{{ transaction.get('merchant', '-') }}</dd></div>
+            <div><dt>Location</dt><dd>{{ transaction.get('city', '-') }}, {{ transaction.get('state', '-') }}</dd></div>
+            <div><dt>Category</dt><dd>{{ transaction.get('merchant_category', '-') }}</dd></div>
+        </div>
+        {% if customer %}
+        <div class="divider"></div>
+        <div class="tiny muted mb-1">Customer baseline (training history)</div>
+        <div class="meta-list">
+            <div><dt>History</dt><dd>{{ customer.get('transaction_count', 0)|num }} transactions</dd></div>
+            <div><dt>Average amount</dt><dd>{{ customer.get('avg_amount', 0)|money }}</dd></div>
+            <div><dt>99th percentile</dt><dd>{{ customer.get('p99_amount', 0)|money }}</dd></div>
+            <div><dt>Typical hour</dt><dd>{{ customer.get('typical_hour_start', 0) }}:00–{{ customer.get('typical_hour_end', 0) }}:00</dd></div>
+            <div><dt>Home</dt><dd>{{ customer.get('home_city', '-') }}, {{ customer.get('home_state', '-') }}</dd></div>
+            <div><dt>Avg distance</dt><dd>{{ customer.get('avg_distance_km', 0) }} km</dd></div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <div class="card-head">
+            <div>
+                <h2>Behavioural indicators</h2>
+                <p>Rule-based deviations from the customer baseline.</p>
+            </div>
+            <span class="pill {{ 'pill-amber' if behaviour.get('indicators') else 'pill-teal' }}">
+                {{ behaviour.get('indicators', [])|length }} signal(s)
+            </span>
+        </div>
+        {% if behaviour.get('indicators') %}
+            {% for indicator in behaviour.get('indicators', []) %}
+            <div class="indicator">
+                <div class="indicator-icon">{{ indicator.get('label', '?')[:1] }}</div>
+                <div class="indicator-body">
+                    <div class="indicator-top">
+                        <strong>{{ indicator.get('label') }}</strong>
+                        <span class="severity">{{ '%.0f'|format(indicator.get('severity', 0)) }}/100</span>
+                    </div>
+                    <p>{{ indicator.get('detail') }}</p>
+                    <div class="bar coral mt-1"><span style="width: {{ indicator.get('severity', 0) }}%"></span></div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="callout">
+                {% if behaviour.get('has_history') %}
+                    No behavioural indicator crossed its threshold for this transaction.
+                {% else %}
+                    {{ behaviour.get('note', 'No customer history is available for comparison.') }}
+                {% endif %}
+            </div>
+        {% endif %}
+        <div class="form-note mt-2">{{ behaviour.get('note', '') }}</div>
+    </div>
+</div>
+
+<div class="grid grid-2">
+    <div class="card">
+        <div class="card-head">
+            <div>
+                <h2>Why did the model score this?</h2>
+                <p>Local occlusion sensitivity, not causal attribution.</p>
+            </div>
+            <span class="pill pill-muted">Top {{ explanation.get('top_contributions', [])|length }}</span>
+        </div>
+        {% if explanation.get('top_contributions') %}
+            {% for contribution in explanation.get('top_contributions', []) %}
+            <div class="signal-row">
+                <div class="signal-head">
+                    <strong>{{ contribution.get('label') }}</strong>
+                    <span class="{{ 'text-coral' if contribution.get('probability_change', 0) >= 0 else 'text-teal' }}">
+                        {{ '+' if contribution.get('probability_change', 0) >= 0 else '' }}{{ '%.3f'|format(contribution.get('probability_change', 0)) }}
+                    </span>
+                </div>
+                <div class="bar {{ 'coral' if contribution.get('probability_change', 0) >= 0 else '' }}">
+                    <span style="width: {{ (contribution.get('probability_change', 0)|abs * 100)|round(1) }}%"></span>
+                </div>
+                <div class="tiny muted mt-1">
+                    Value {{ contribution.get('value') }} · typical {{ contribution.get('typical_value') }} ·
+                    {{ contribution.get('direction') }}
+                </div>
+            </div>
+            {% endfor %}
+            <div class="form-note">{{ explanation.get('method', '') }}</div>
+        {% else %}
+            <div class="empty"><strong>Explanation unavailable</strong>Run the pipeline to generate the explanation background.</div>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <div class="card-head">
+            <div>
+                <h2>Anomaly signal</h2>
+                <p>Unsupervised, label-free and deliberately secondary.</p>
+            </div>
+            <span class="pill {{ 'pill-coral' if anomaly.get('flagged') else 'pill-muted' }}">
+                {{ 'Flagged' if anomaly.get('flagged') else 'Not flagged' }}
+            </span>
+        </div>
+        <div class="signal-row">
+            <div class="signal-head"><strong>Percentile vs training</strong><span>{{ '%.1f'|format(anomaly.get('score', 0)) }}</span></div>
+            <div class="bar violet"><span style="width: {{ anomaly.get('score', 0) }}%"></span></div>
+        </div>
+        <div class="kv"><span>Raw score</span><strong>{{ anomaly.get('raw_score', '-') }}</strong></div>
+        <div class="kv"><span>Flag threshold</span><strong>Isolation Forest decision</strong></div>
+        <div class="kv"><span>Weight in final risk</span><strong>{{ (risk.get('weights_used', {}).get('anomaly', 0.1) * 100)|round(1) }}%</strong></div>
+        <div class="form-note">{{ anomaly.get('note', '') }}</div>
+        <div class="divider"></div>
+        <div class="tiny muted">
+            <strong>Method note.</strong> An anomaly is unusual behaviour, not proof of fraud.
+            The final score is a transparent heuristic; it is not a calibrated probability.
+        </div>
+    </div>
+</div>

@@ -1,0 +1,264 @@
+{% extends "base.html" %}
+{% block title %}Model Insights · FraudShield AI{% endblock %}
+{% block topbar %}Model Insights{% endblock %}
+
+{% block content %}
+{% set best_key = metrics.get('best_model_key', pipeline.get('selected_model_key', '')) %}
+{% set best = metrics.get('models', {}).get(best_key, {}) %}
+{% set models = metrics.get('models', {}) %}
+{% set cv = selection.get('cv_results', {}) %}
+
+<div class="page-head">
+    <div>
+        <div class="eyebrow">Model report</div>
+        <h1>Model insights & evaluation</h1>
+        <p class="subtitle">
+            Three supervised classifiers are compared with identical prior-only features.
+            The winner is selected by training-set cross-validation, then evaluated once on
+            the untouched held-out test set.
+        </p>
+    </div>
+    <div class="head-actions">
+        <a class="btn btn-ghost" href="{{ url_for('overview') }}">Back to overview</a>
+        <a class="btn btn-primary" href="{{ url_for('analyze') }}">Try a transaction</a>
+    </div>
+</div>
+
+{% if not models %}
+<div class="callout warn mb-3">
+    <strong>No evaluation artifacts found.</strong> Run <span class="mono">python -m scripts.run_pipeline</span> first.
+</div>
+{% endif %}
+
+<div class="grid grid-4 mb-3">
+    <div class="card kpi">
+        <div class="kpi-label">Selected model</div>
+        <div class="kpi-value" style="font-size: 19px;">{{ best.get('display_name', pipeline.get('selected_model', '-')) }}</div>
+        <div class="kpi-foot">By training-set CV F1</div>
+    </div>
+    <div class="card kpi coral">
+        <div class="kpi-label">Test F1</div>
+        <div class="kpi-value">{{ best.get('f1', 0)|pct(1) }}</div>
+        <div class="kpi-foot">Fraud class, held-out set</div>
+    </div>
+    <div class="card kpi amber">
+        <div class="kpi-label">Test recall</div>
+        <div class="kpi-value">{{ best.get('recall', 0)|pct(1) }}</div>
+        <div class="kpi-foot">{{ best.get('confusion_matrix', {}).get('true_positive', 0) }} of {{ best.get('support', {}).get('fraud', 0) }} frauds caught</div>
+    </div>
+    <div class="card kpi blue">
+        <div class="kpi-label">Test precision</div>
+        <div class="kpi-value">{{ best.get('precision', 0)|pct(1) }}</div>
+        <div class="kpi-foot">{{ best.get('confusion_matrix', {}).get('false_positive', 0) }} false positives</div>
+    </div>
+</div>
+
+<div class="grid grid-2 mb-3">
+    <div class="card">
+        <div class="card-head">
+            <div>
+                <h2>Held-out test comparison</h2>
+                <p>Decision threshold {{ '%.0f'|format(model_threshold * 100) }}% · {{ metrics.get('test_rows', 0)|num }} transactions</p>
+            </div>
+            <span class="pill pill-teal">{{ metrics.get('test_fraud', 0)|num }} frauds</span>
+        </div>
+        <div class="table-wrap">
+            <table class="data">
+                <thead>
+                    <tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th><th>PR-AUC</th></tr>
+                </thead>
+                <tbody>
+                    {% for key, model in models.items() %}
+                    <tr {% if key == best_key %}style="background: #f3fbf9;"{% endif %}>
+                        <td>
+                            <strong>{{ model.get('display_name', key) }}</strong>
+                            {% if key == best_key %}<span class="pill pill-teal" style="margin-left: 5px;">selected</span>{% endif %}
+                        </td>
+                        <td>{{ model.get('accuracy', 0)|pct(2) }}</td>
+                        <td>{{ model.get('precision', 0)|pct(2) }}</td>
+                        <td>{{ model.get('recall', 0)|pct(2) }}</td>
+                        <td><strong>{{ model.get('f1', 0)|pct(2) }}</strong></td>
+                        <td>{{ model.get('roc_auc', 0)|pct(2) }}</td>
+                        <td>{{ model.get('pr_auc', 0)|pct(2) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="form-note">
+            Accuracy is misleading under 0.43% fraud prevalence; F1, recall, precision and PR-AUC
+            are the meaningful comparison metrics. Logistic Regression's balanced weighting produces
+            many false positives, while the Random Forest is substantially more precise.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-head">
+            <div>
+                <h2>Confusion matrix · {{ best.get('display_name', 'best model') }}</h2>
+                <p>Held-out test set only.</p>
+            </div>
+            <span class="pill pill-muted">TN / FP / FN / TP</span>
+        </div>
+        {% set matrix = best.get('confusion_matrix', {}) %}
+        <div class="grid grid-2">
+            <div class="card card-tight" style="background: #f6fbfa; box-shadow: none;">
+                <div class="tiny muted">True negatives</div>
+                <div style="font-size: 22px; font-weight: 750;">{{ matrix.get('true_negative', 0)|num }}</div>
+            </div>
+            <div class="card card-tight" style="background: var(--coral-soft); box-shadow: none;">
+                <div class="tiny muted">False positives</div>
+                <div style="font-size: 22px; font-weight: 750;">{{ matrix.get('false_positive', 0)|num }}</div>
+            </div>
+            <div class="card card-tight" style="background: var(--amber-soft); box-shadow: none;">
+                <div class="tiny muted">False negatives</div>
+                <div style="font-size: 22px; font-weight: 750;">{{ matrix.get('false_negative', 0)|num }}</div>
+            </div>
+            <div class="card card-tight" style="background: var(--teal-soft); box-shadow: none;">
+                <div class="tiny muted">True positives</div>
+                <div style="font-size: 22px; font-weight: 750;">{{ matrix.get('true_positive', 0)|num }}</div>
+            </div>
+        </div>
+        <figure class="figure mt-2">
+            <img src="{{ url_for('static', filename='images/confusion_matrix_' ~ best_key ~ '.png') }}"
+                 alt="Confusion matrix for the selected model">
+            <figcaption>Confusion matrix for the selected model on the held-out test set.</figcaption>
+        </figure>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-head">
+        <div>
+            <h2>Cross-validation on the training set</h2>
+            <p>5-fold stratified CV; the test set is not involved in selection.</p>
+        </div>
+        <span class="pill pill-muted">{{ selection.get('cv_folds', 5) }} folds</span>
+    </div>
+    <div class="table-wrap">
+        <table class="data">
+            <thead>
+                <tr><th>Model</th><th>CV F1</th><th>CV Recall</th><th>CV Precision</th><th>CV ROC-AUC</th><th>CV PR-AUC</th><th>Mean fit time</th></tr>
+            </thead>
+            <tbody>
+                {% for key, result in cv.items() %}
+                <tr {% if key == best_key %}style="background: #f3fbf9;"{% endif %}>
+                    <td><strong>{{ selection.get('model_names', {}).get(key, key) }}</strong></td>
+                    <td>{{ result.get('f1', {}).get('cv_mean', 0)|pct(2) }} ± {{ result.get('f1', {}).get('cv_std', 0)|pct(2) }}</td>
+                    <td>{{ result.get('recall', {}).get('cv_mean', 0)|pct(2) }}</td>
+                    <td>{{ result.get('precision', {}).get('cv_mean', 0)|pct(2) }}</td>
+                    <td>{{ result.get('roc_auc', {}).get('cv_mean', 0)|pct(2) }}</td>
+                    <td>{{ result.get('pr_auc', {}).get('cv_mean', 0)|pct(2) }}</td>
+                    <td>{{ '%.1f'|format(result.get('fit_time_mean_seconds', 0)) }}s</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="grid grid-2 mb-3">
+    <figure class="figure">
+        <img src="{{ url_for('static', filename='images/model_comparison.png') }}" alt="Model metric comparison">
+        <figcaption>Accuracy, precision, recall, F1, ROC-AUC and PR-AUC by model.</figcaption>
+    </figure>
+    <figure class="figure">
+        <img src="{{ url_for('static', filename='images/roc_precision_recall_curves.png') }}" alt="ROC and precision-recall curves">
+        <figcaption>ROC and precision-recall curves on the held-out test set.</figcaption>
+    </figure>
+</div>
+
+<div class="grid grid-2 mb-3">
+    <div class="card">
+        <div class="card-head">
+            <div>
+                <h2>Global feature importance</h2>
+                <p>Permutation importance (average precision) on a test sample.</p>
+            </div>
+            <span class="pill pill-blue">{{ importance.get('sample_size', 0)|num }} rows</span>
+        </div>
+        <figure class="figure mb-3">
+            <img src="{{ url_for('static', filename='images/feature_importance.png') }}" alt="Permutation feature importance">
+            <figcaption>Drop in average precision when each feature is shuffled.</figcaption>
+        </figure>
+        <div class="table-wrap">
+            <table class="data">
+                <thead><tr><th>Feature</th><th class="right">Importance</th><th class="right">Std</th></tr></thead>
+                <tbody>
+                    {% for feature in importance.get('features', [])[:10] %}
+                    <tr>
+                        <td>{{ feature.get('label') }}</td>
+                        <td class="right">{{ '%.4f'|format(feature.get('importance_mean', 0)) }}</td>
+                        <td class="right muted">{{ '%.4f'|format(feature.get('importance_std', 0)) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="form-note">{{ importance.get('note', '') }}</div>
+    </div>
+
+    <div class="card">
+        <div class="card-head">
+            <div>
+                <h2>Methodology & limitations</h2>
+                <p>What is honest to claim from these results.</p>
+            </div>
+        </div>
+        <div class="callout mb-3">
+            <strong>Leakage control.</strong> Historical features use prior transactions only.
+            The test set is created once, never used for preprocessing fit, CV or model selection,
+            and evaluated only after the winning model is frozen.
+        </div>
+        <div class="kv"><span>Models compared</span><strong>Logistic Regression, Decision Tree, Random Forest</strong></div>
+        <div class="kv"><span>Imbalance handling</span><strong>Class weights (no pre-split SMOTE)</strong></div>
+        <div class="kv"><span>Selection metric</span><strong>CV F1, recall tie-break, ROC-AUC second</strong></div>
+        <div class="kv"><span>Features</span><strong>{{ pipeline.get('feature_summary', {}).get('total_features', 31) }} (28 numeric + 3 categorical)</strong></div>
+        <div class="kv"><span>Dataset</span><strong>Public synthetic Sparkov sample</strong></div>
+        <div class="kv"><span>Customers</span><strong>{{ pipeline.get('dataset', {}).get('customers', 0)|num }}</strong></div>
+        <div class="divider"></div>
+        <h3 style="font-size: 13px;" class="mb-1">Limitations</h3>
+        <ul class="tiny muted" style="margin: 0; padding-left: 18px; line-height: 1.8;">
+            <li>The source is synthetic; metrics do not establish real-bank performance.</li>
+            <li>The test split is a random transaction holdout, not a future time period.</li>
+            <li>Only 100 customers are included, so rare behaviours are under-represented.</li>
+            <li>The dataset has no device, IP, chargeback or payment-method fields.</li>
+            <li>The 0–100 risk score is a heuristic, not a calibrated probability.</li>
+            <li>Feature importance is model-specific and can understate correlated features.</li>
+        </ul>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-head">
+        <div>
+            <h2>Unsupervised checks</h2>
+            <p>Anomaly detection and exploratory customer segmentation.</p>
+        </div>
+        <span class="pill pill-violet">Not fraud labels</span>
+    </div>
+    <div class="grid grid-2">
+        <div>
+            <figure class="figure">
+                <img src="{{ url_for('static', filename='images/anomaly_scores.png') }}" alt="Isolation Forest anomaly scores">
+                <figcaption>Isolation Forest scores on training and test transactions.</figcaption>
+            </figure>
+            <div class="meta-list mt-2">
+                <div><dt>Test anomaly rate</dt><dd>{{ anomaly.get('anomaly_rate_test', 0)|pct(2) }}</dd></div>
+                <div><dt>Fraud anomaly rate</dt><dd>{{ anomaly.get('fraud_anomaly_rate', 0)|pct(2) }}</dd></div>
+                <div><dt>Legitimate anomaly rate</dt><dd>{{ anomaly.get('legitimate_anomaly_rate', 0)|pct(2) }}</dd></div>
+                <div><dt>Contamination</dt><dd>{{ anomaly.get('contamination', 0)|pct(2) }}</dd></div>
+            </div>
+        </div>
+        <div>
+            <figure class="figure">
+                <img src="{{ url_for('static', filename='images/customer_segments.png') }}" alt="Customer segments PCA projection">
+                <figcaption>Exploratory K-Means segments projected with PCA.</figcaption>
+            </figure>
+            <div class="form-note">
+                {{ anomaly.get('interpretation', '') }} {{ segmentation.get('interpretation', '') }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}History #{{ record.id }} · FraudShield AI{% endblock %}
+{% block topbar %}Prediction #{{ record.id }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <div>
+        <div class="eyebrow">Audit record #{{ record.id }}</div>
+        <h1>Saved prediction detail</h1>
+        <p class="subtitle">
+            Scored {{ record.created_at|nice_datetime }}. The stored payload is replayed below;
+            it is not re-scored against the current model.
+        </p>
+    </div>
+    <div class="head-actions">
+        <a class="btn btn-ghost" href="{{ url_for('history') }}">← Back to history</a>
+        <form method="post" action="{{ url_for('history_delete', record_id=record.id) }}" data-confirm="Delete record #{{ record.id }}?">
+            <button class="btn btn-danger" type="submit">Delete record</button>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    {% include "partials/result.html" %}
+</div>
+
+<div class="card mt-3">
+    <div class="card-head">
+        <div>
+            <h2>Stored audit fields</h2>
+            <p>Denormalised for fast history filtering.</p>
+        </div>
+        <span class="pill pill-muted">SQLite</span>
+    </div>
+    <div class="meta-list">
+        <div><dt>Record id</dt><dd>#{{ record.id }}</dd></div>
+        <div><dt>Scored at (UTC)</dt><dd>{{ record.created_at }}</dd></div>
+        <div><dt>Transaction timestamp</dt><dd>{{ record.transaction_timestamp|nice_datetime }}</dd></div>
+        <div><dt>Customer</dt><dd class="mono">{{ record.customer_id }}</dd></div>
+        <div><dt>Amount</dt><dd>{{ record.amount|money }}</dd></div>
+        <div><dt>Merchant</dt><dd>{{ record.merchant }}</dd></div>
+        <div><dt>Category</dt><dd>{{ record.merchant_category }}</dd></div>
+        <div><dt>Location</dt><dd>{{ record.city }}, {{ record.state }}</dd></div>
+        <div><dt>Fraud probability</dt><dd>{{ record.fraud_probability|pct(2) }}</dd></div>
+        <div><dt>Predicted fraud</dt><dd>{{ 'Yes' if record.predicted_fraud else 'No' }}</dd></div>
+        <div><dt>Risk score</dt><dd>{{ '%.1f'|format(record.risk_score) }}</dd></div>
+        <div><dt>Risk band</dt><dd>{{ record.risk_band }} · {{ record.action }}</dd></div>
+        <div><dt>Behaviour score</dt><dd>{{ '%.1f'|format(record.behaviour_score) }}</dd></div>
+        <div><dt>Anomaly score</dt><dd>{{ '%.1f'|format(record.anomaly_score) }}</dd></div>
+    </div>
+</div>
+{% endblock %}

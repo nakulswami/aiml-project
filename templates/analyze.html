@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+{% block title %}Transaction Analysis · FraudShield AI{% endblock %}
+{% block topbar %}Transaction Analysis{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <div>
+        <div class="eyebrow">Decision workspace</div>
+        <h1>Analyse a transaction</h1>
+        <p class="subtitle">
+            Score one transaction against the trained model, the customer's behavioural baseline
+            and the unsupervised anomaly detector. Every score is written to the local audit history.
+        </p>
+    </div>
+    <div class="head-actions">
+        <a class="btn btn-ghost" href="{{ url_for('history') }}">View history</a>
+    </div>
+</div>
+
+<div class="example-row">
+    <a class="btn btn-ghost btn-sm" href="{{ url_for('analyze', example='fraud') }}">Load a fraud-like example</a>
+    <a class="btn btn-ghost btn-sm" href="{{ url_for('analyze', example='legit') }}">Load a legitimate example</a>
+    <span class="pill pill-muted">Examples are real held-out rows, replayed at today's date</span>
+</div>
+
+{% if error %}
+<div class="error-box"><strong>Could not score the transaction.</strong> {{ error }}</div>
+{% endif %}
+
+<div class="grid grid-3 align-start">
+    <div class="card">
+        <div class="card-head">
+            <div>
+                <h2>Transaction input</h2>
+                <p>Fields marked * are required.</p>
+            </div>
+            <span class="pill pill-teal">Live scoring</span>
+        </div>
+        <form method="post" action="{{ url_for('analyze') }}">
+            <div class="form-grid">
+                <div class="field full">
+                    <label for="customer_id">Customer *</label>
+                    <select class="select" id="customer_id" name="customer_id" required>
+                        <option value="">Select a customer…</option>
+                        {% for customer in customers %}
+                        <option value="{{ customer.customer_id }}"
+                                data-city="{{ customer.home_city }}"
+                                data-state="{{ customer.home_state }}"
+                                {% if prefill.get('customer_id') == customer.customer_id %}selected{% endif %}>
+                            {{ customer.customer_id }} · {{ customer.home_city }}, {{ customer.home_state }} · {{ customer.transactions }} txns
+                        </option>
+                        {% endfor %}
+                    </select>
+                    <div class="help">Only the 100 sampled customers have behavioural baselines.</div>
+                </div>
+
+                <div class="field">
+                    <label for="amount">Amount (USD) *</label>
+                    <input class="input" type="number" id="amount" name="amount" min="0.01" max="1000000" step="0.01"
+                           value="{{ prefill.get('amount', '') }}" placeholder="120.50" required>
+                </div>
+                <div class="field">
+                    <label for="timestamp">Transaction time *</label>
+                    <input class="input" type="datetime-local" id="timestamp" name="timestamp"
+                           value="{{ prefill.get('timestamp', now_value) }}" required>
+                </div>
+
+                <div class="field">
+                    <label for="merchant">Merchant *</label>
+                    <input class="input" type="text" id="merchant" name="merchant"
+                           value="{{ prefill.get('merchant', '') }}" placeholder="Example: Bahringer LLC" required>
+                </div>
+                <div class="field">
+                    <label for="merchant_category">Merchant category *</label>
+                    <select class="select" id="merchant_category" name="merchant_category" required>
+                        {% for category in categories %}
+                        <option value="{{ category }}" {% if prefill.get('merchant_category') == category %}selected{% endif %}>
+                            {{ category_names.get(category, category) }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="city">Merchant city *</label>
+                    <input class="input" type="text" id="city" name="city" list="city-list"
+                           value="{{ prefill.get('city', '') }}" placeholder="Start typing a city…" required>
+                    <datalist id="city-list">
+                        {% for city in cities %}
+                        <option value="{{ city.city }}">{{ city.state }} · {{ city.transactions }} historical txns</option>
+                        {% endfor %}
+                    </datalist>
+                </div>
+                <div class="field">
+                    <label for="state">State *</label>
+                    <select class="select" id="state" name="state" required>
+                        <option value="">Select a state…</option>
+                        {% for state in states %}
+                        <option value="{{ state }}" {% if prefill.get('state') == state %}selected{% endif %}>{{ state }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="field full">
+                    <label for="prior_txns_24h">Transactions in the previous 24 hours (optional)</label>
+                    <input class="input" type="number" id="prior_txns_24h" name="prior_txns_24h" min="0" step="1"
+                           value="{{ prefill.get('prior_txns_24h', '') }}" placeholder="Leave blank to use the customer's average">
+                    <div class="help">Used for the velocity indicator; blank falls back to the historical daily average.</div>
+                </div>
+            </div>
+
+            <div class="form-note">
+                Customer age, gender, home coordinates and merchant coordinates are filled from the
+                selected customer/city lookup. The model uses prior-only historical features.
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn-primary" type="submit">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg>
+                    Score transaction
+                </button>
+                <a class="btn btn-ghost" href="{{ url_for('analyze') }}">Reset</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="span-2">
+        {% if result %}
+            <div class="card mb-3">
+                {% include "partials/result.html" %}
+            </div>
+            <div class="flex-between wrap">
+                <div class="tiny muted">
+                    Saved as record <a href="{{ url_for('history_detail', record_id=result.get('record_id')) }}">#{{ result.get('record_id') }}</a>.
+                    {{ result.get('disclaimer', '') }}
+                </div>
+                <a class="btn btn-ghost btn-sm" href="{{ url_for('analyze') }}">Score another transaction</a>
+            </div>
+        {% else %}
+            <div class="stack">
+                <div class="card">
+                    <div class="card-head">
+                        <div>
+                            <h2>How the score is built</h2>
+                            <p>Three signals, one transparent review priority.</p>
+                        </div>
+                        <span class="pill pill-blue">65 / 25 / 10</span>
+                    </div>
+                    <div class="grid grid-3">
+                        <div>
+                            <div class="indicator-icon" style="background: var(--blue-soft); color: var(--blue);">M</div>
+                            <h3 class="mt-2" style="font-size: 13px;">Supervised model</h3>
+                            <p class="tiny muted mt-1">Random Forest probability, weighted 65%. The model is trained on prior-only features and selected by training-set CV.</p>
+                        </div>
+                        <div>
+                            <div class="indicator-icon" style="background: var(--amber-soft); color: var(--amber);">B</div>
+                            <h3 class="mt-2" style="font-size: 13px;">Behavioural baseline</h3>
+                            <p class="tiny muted mt-1">Amount, time, merchant, location, distance and velocity deviations, weighted 25%.</p>
+                        </div>
+                        <div>
+                            <div class="indicator-icon" style="background: #f0edff; color: var(--violet);">A</div>
+                            <h3 class="mt-2" style="font-size: 13px;">Anomaly detector</h3>
+                            <p class="tiny muted mt-1">Isolation Forest percentile against the training distribution, weighted 10%.</p>
+                        </div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="callout">
+                        The final 0–100 score is a <strong>review-priority heuristic</strong>, not a calibrated
+                        fraud probability. A model probability at or above the threshold automatically
+                        raises the case to at least High risk.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div>
+                            <h2>What you will see</h2>
+                            <p>Every result is auditable.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-2">
+                        <div class="kv"><span>Combined risk score and band</span><strong>0–100</strong></div>
+                        <div class="kv"><span>Model probability</span><strong>0–100%</strong></div>
+                        <div class="kv"><span>Behavioural indicators</span><strong>Severity + explanation</strong></div>
+                        <div class="kv"><span>Anomaly percentile</span><strong>0–100</strong></div>
+                        <div class="kv"><span>Local feature contributions</span><strong>Top 6</strong></div>
+                        <div class="kv"><span>Audit record</span><strong>SQLite history</strong></div>
+                    </div>
+                </div>
+
+                {% if customers %}
+                <div class="card">
+                    <div class="card-head">
+                        <div>
+                            <h2>Customer coverage</h2>
+                            <p>{{ customers|length }} behavioural profiles are available.</p>
+                        </div>
+                        <a class="card-link" href="{{ url_for('behavioural_insights') }}">Explore profiles →</a>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data">
+                            <thead><tr><th>Customer</th><th>Home</th><th>History</th><th>Avg amount</th></tr></thead>
+                            <tbody>
+                                {% for customer in customers[:6] %}
+                                <tr>
+                                    <td class="mono">{{ customer.customer_id }}</td>
+                                    <td>{{ customer.home_city }}, {{ customer.home_state }}</td>
+                                    <td>{{ customer.transactions|num }}</td>
+                                    <td>{{ customer.avg_amount|money }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
