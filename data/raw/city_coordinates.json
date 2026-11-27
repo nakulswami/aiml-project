@@ -1,0 +1,614 @@
+{
+  "Adams, WI": {
+    "merchant_lat": 43.844249,
+    "merchant_long": -89.75765,
+    "city_population": 3508,
+    "transactions": 409
+  },
+  "Afton, MN": {
+    "merchant_lat": 44.860433,
+    "merchant_long": -92.84629,
+    "city_population": 2916,
+    "transactions": 828
+  },
+  "Allentown, PA": {
+    "merchant_lat": 40.591062,
+    "merchant_long": -75.469332,
+    "city_population": 166081,
+    "transactions": 1726
+  },
+  "Altona, NY": {
+    "merchant_lat": 44.891121,
+    "merchant_long": -73.631231,
+    "city_population": 2148,
+    "transactions": 1642
+  },
+  "Andrews, IN": {
+    "merchant_lat": 40.874038,
+    "merchant_long": -85.603362,
+    "city_population": 2304,
+    "transactions": 1669
+  },
+  "Andrews, NC": {
+    "merchant_lat": 35.208092,
+    "merchant_long": -83.829496,
+    "city_population": 5354,
+    "transactions": 1283
+  },
+  "Apison, TN": {
+    "merchant_lat": 35.056376,
+    "merchant_long": -85.02225,
+    "city_population": 3730,
+    "transactions": 429
+  },
+  "Beaverdam, OH": {
+    "merchant_lat": 40.82504,
+    "merchant_long": -83.974014,
+    "city_population": 349,
+    "transactions": 834
+  },
+  "Belmont, NH": {
+    "merchant_lat": 43.409141,
+    "merchant_long": -71.483865,
+    "city_population": 7430,
+    "transactions": 804
+  },
+  "Bowdoin, ME": {
+    "merchant_lat": 44.053639,
+    "merchant_long": -69.959872,
+    "city_population": 3224,
+    "transactions": 2559
+  },
+  "Cadiz, KY": {
+    "merchant_lat": 36.82081,
+    "merchant_long": -87.808443,
+    "city_population": 13422,
+    "transactions": 1231
+  },
+  "Coffeeville, MS": {
+    "merchant_lat": 33.933772,
+    "merchant_long": -89.690854,
+    "city_population": 3451,
+    "transactions": 1682
+  },
+  "Collettsville, NC": {
+    "merchant_lat": 36.014556,
+    "merchant_long": -81.720747,
+    "city_population": 885,
+    "transactions": 1224
+  },
+  "Colorado Springs, CO": {
+    "merchant_lat": 38.908043,
+    "merchant_long": -104.678729,
+    "city_population": 525713,
+    "transactions": 1266
+  },
+  "Coulee Dam, WA": {
+    "merchant_lat": 48.26332,
+    "merchant_long": -118.936131,
+    "city_population": 1439,
+    "transactions": 15
+  },
+  "Cromona, KY": {
+    "merchant_lat": 37.165781,
+    "merchant_long": -82.700856,
+    "city_population": 502,
+    "transactions": 1666
+  },
+  "Cross, SC": {
+    "merchant_lat": 33.386052,
+    "merchant_long": -80.137746,
+    "city_population": 4471,
+    "transactions": 402
+  },
+  "Dadeville, AL": {
+    "merchant_lat": 32.810767,
+    "merchant_long": -85.74795,
+    "city_population": 8269,
+    "transactions": 429
+  },
+  "Daniels, WV": {
+    "merchant_lat": 37.70131,
+    "merchant_long": -81.092649,
+    "city_population": 3994,
+    "transactions": 412
+  },
+  "Dieterich, IL": {
+    "merchant_lat": 39.019387,
+    "merchant_long": -88.390602,
+    "city_population": 2092,
+    "transactions": 1276
+  },
+  "Downsville, NY": {
+    "merchant_lat": 42.067356,
+    "merchant_long": -75.040837,
+    "city_population": 1228,
+    "transactions": 861
+  },
+  "Egan, LA": {
+    "merchant_lat": 30.240434,
+    "merchant_long": -92.496586,
+    "city_population": 1261,
+    "transactions": 1685
+  },
+  "Fayetteville, NC": {
+    "merchant_lat": 35.091073,
+    "merchant_long": -79.031042,
+    "city_population": 238602,
+    "transactions": 2067
+  },
+  "Fenelton, PA": {
+    "merchant_lat": 40.887137,
+    "merchant_long": -79.746641,
+    "city_population": 2054,
+    "transactions": 836
+  },
+  "Ferney, SD": {
+    "merchant_lat": 45.304219,
+    "merchant_long": -98.090498,
+    "city_population": 52,
+    "transactions": 426
+  },
+  "Fort Myers, FL": {
+    "merchant_lat": 26.466031,
+    "merchant_long": -81.818326,
+    "city_population": 224256,
+    "transactions": 2040
+  },
+  "Freedom, WY": {
+    "merchant_lat": 43.032806,
+    "merchant_long": -111.027904,
+    "city_population": 471,
+    "transactions": 1628
+  },
+  "Fulton, OH": {
+    "merchant_lat": 40.522363,
+    "merchant_long": -82.843653,
+    "city_population": 267,
+    "transactions": 1537
+  },
+  "Gadsden, AL": {
+    "merchant_lat": 33.99465,
+    "merchant_long": -85.924811,
+    "city_population": 67082,
+    "transactions": 1249
+  },
+  "Glendale, CA": {
+    "merchant_lat": 34.151488,
+    "merchant_long": -118.232008,
+    "city_population": 172817,
+    "transactions": 2112
+  },
+  "Graniteville, VT": {
+    "merchant_lat": 44.184744,
+    "merchant_long": -72.486812,
+    "city_population": 970,
+    "transactions": 1634
+  },
+  "Greenwich, NJ": {
+    "merchant_lat": 39.40629,
+    "merchant_long": -75.349751,
+    "city_population": 804,
+    "transactions": 1654
+  },
+  "Hannawa Falls, NY": {
+    "merchant_lat": 44.612728,
+    "merchant_long": -74.976464,
+    "city_population": 69,
+    "transactions": 2049
+  },
+  "Hawthorne, CA": {
+    "merchant_lat": 33.940104,
+    "merchant_long": -118.354209,
+    "city_population": 93193,
+    "transactions": 1254
+  },
+  "Hazel, KY": {
+    "merchant_lat": 36.534472,
+    "merchant_long": -88.296381,
+    "city_population": 1480,
+    "transactions": 428
+  },
+  "Hedrick, IA": {
+    "merchant_lat": 41.188237,
+    "merchant_long": -92.294898,
+    "city_population": 1583,
+    "transactions": 798
+  },
+  "Hinckley, OH": {
+    "merchant_lat": 41.209283,
+    "merchant_long": -81.777797,
+    "city_population": 7646,
+    "transactions": 2506
+  },
+  "Holstein, NE": {
+    "merchant_lat": 40.438984,
+    "merchant_long": -98.699666,
+    "city_population": 331,
+    "transactions": 1709
+  },
+  "Hubbell, NE": {
+    "merchant_lat": 40.094077,
+    "merchant_long": -97.48325,
+    "city_population": 121,
+    "transactions": 19
+  },
+  "Karnack, TX": {
+    "merchant_lat": 32.608618,
+    "merchant_long": -94.198022,
+    "city_population": 2807,
+    "transactions": 1232
+  },
+  "Kirk, CO": {
+    "merchant_lat": 39.609375,
+    "merchant_long": -102.464632,
+    "city_population": 207,
+    "transactions": 828
+  },
+  "Kittery Point, ME": {
+    "merchant_lat": 43.048039,
+    "merchant_long": -70.708506,
+    "city_population": 1780,
+    "transactions": 428
+  },
+  "Lagrange, WY": {
+    "merchant_lat": 41.630581,
+    "merchant_long": -104.189677,
+    "city_population": 635,
+    "transactions": 838
+  },
+  "Lakeland, FL": {
+    "merchant_lat": 28.01552,
+    "merchant_long": -81.996669,
+    "city_population": 237282,
+    "transactions": 1250
+  },
+  "Lakeport, CA": {
+    "merchant_lat": 39.055907,
+    "merchant_long": -122.930886,
+    "city_population": 11256,
+    "transactions": 1617
+  },
+  "Lanark Village, FL": {
+    "merchant_lat": 29.896283,
+    "merchant_long": -84.575457,
+    "city_population": 217,
+    "transactions": 2036
+  },
+  "Leo, IN": {
+    "merchant_lat": 41.214785,
+    "merchant_long": -85.07394,
+    "city_population": 5341,
+    "transactions": 1635
+  },
+  "Liberty Mills, IN": {
+    "merchant_lat": 41.031091,
+    "merchant_long": -85.767649,
+    "city_population": 136,
+    "transactions": 410
+  },
+  "Logan, IL": {
+    "merchant_lat": 38.013954,
+    "merchant_long": -88.948119,
+    "city_population": 324,
+    "transactions": 1660
+  },
+  "Lohrville, IA": {
+    "merchant_lat": 42.273398,
+    "merchant_long": -94.52639,
+    "city_population": 695,
+    "transactions": 1705
+  },
+  "Lonetree, WY": {
+    "merchant_lat": 41.058108,
+    "merchant_long": -110.158884,
+    "city_population": 49,
+    "transactions": 842
+  },
+  "Luray, MO": {
+    "merchant_lat": 40.463831,
+    "merchant_long": -91.911167,
+    "city_population": 519,
+    "transactions": 1258
+  },
+  "Luzerne, MI": {
+    "merchant_lat": 44.596476,
+    "merchant_long": -84.240308,
+    "city_population": 864,
+    "transactions": 801
+  },
+  "Madisonville, LA": {
+    "merchant_lat": 30.286288,
+    "merchant_long": -90.182496,
+    "city_population": 10150,
+    "transactions": 11
+  },
+  "Marienville, PA": {
+    "merchant_lat": 41.465147,
+    "merchant_long": -79.107072,
+    "city_population": 4172,
+    "transactions": 1245
+  },
+  "Mc Veytown, PA": {
+    "merchant_lat": 40.496421,
+    "merchant_long": -77.735556,
+    "city_population": 4653,
+    "transactions": 1667
+  },
+  "Moores Hill, IN": {
+    "merchant_lat": 39.086349,
+    "merchant_long": -85.052475,
+    "city_population": 3289,
+    "transactions": 419
+  },
+  "Morrisdale, PA": {
+    "merchant_lat": 41.000828,
+    "merchant_long": -78.199211,
+    "city_population": 3688,
+    "transactions": 1652
+  },
+  "Moulton, IA": {
+    "merchant_lat": 40.693087,
+    "merchant_long": -92.702047,
+    "city_population": 1132,
+    "transactions": 1275
+  },
+  "Moundsville, WV": {
+    "merchant_lat": 39.915475,
+    "merchant_long": -80.728273,
+    "city_population": 16183,
+    "transactions": 2049
+  },
+  "Mount Perry, OH": {
+    "merchant_lat": 39.871011,
+    "merchant_long": -82.183308,
+    "city_population": 1831,
+    "transactions": 1269
+  },
+  "Mountain Center, CA": {
+    "merchant_lat": 33.693135,
+    "merchant_long": -116.558736,
+    "city_population": 1661,
+    "transactions": 811
+  },
+  "New Franken, WI": {
+    "merchant_lat": 44.561047,
+    "merchant_long": -87.747547,
+    "city_population": 4306,
+    "transactions": 383
+  },
+  "Newhall, CA": {
+    "merchant_lat": 34.375959,
+    "merchant_long": -118.528445,
+    "city_population": 34882,
+    "transactions": 2427
+  },
+  "Norman, AR": {
+    "merchant_lat": 34.481646,
+    "merchant_long": -93.665502,
+    "city_population": 1383,
+    "transactions": 780
+  },
+  "North Augusta, SC": {
+    "merchant_lat": 33.61768,
+    "merchant_long": -81.979539,
+    "city_population": 46944,
+    "transactions": 1261
+  },
+  "North Wilkesboro, NC": {
+    "merchant_lat": 36.21364,
+    "merchant_long": -81.111065,
+    "city_population": 21134,
+    "transactions": 2117
+  },
+  "Pea Ridge, AR": {
+    "merchant_lat": 36.496133,
+    "merchant_long": -94.094165,
+    "city_population": 6434,
+    "transactions": 407
+  },
+  "Pearlington, MS": {
+    "merchant_lat": 30.277465,
+    "merchant_long": -89.614315,
+    "city_population": 1414,
+    "transactions": 423
+  },
+  "Phenix City, AL": {
+    "merchant_lat": 32.425655,
+    "merchant_long": -85.087322,
+    "city_population": 59744,
+    "transactions": 1624
+  },
+  "Plymouth, CT": {
+    "merchant_lat": 41.664244,
+    "merchant_long": -73.064974,
+    "city_population": 2376,
+    "transactions": 1645
+  },
+  "Port Costa, CA": {
+    "merchant_lat": 38.050872,
+    "merchant_long": -122.185581,
+    "city_population": 198,
+    "transactions": 1642
+  },
+  "Port Ewen, NY": {
+    "merchant_lat": 41.888268,
+    "merchant_long": -73.975312,
+    "city_population": 2471,
+    "transactions": 1203
+  },
+  "Ranier, MN": {
+    "merchant_lat": 48.590625,
+    "merchant_long": -93.298686,
+    "city_population": 136,
+    "transactions": 2361
+  },
+  "Republic, MI": {
+    "merchant_lat": 46.388839,
+    "merchant_long": -87.982086,
+    "city_population": 1038,
+    "transactions": 411
+  },
+  "River, KY": {
+    "merchant_lat": 37.882496,
+    "merchant_long": -82.707454,
+    "city_population": 571,
+    "transactions": 1209
+  },
+  "Rosewood, OH": {
+    "merchant_lat": 40.200094,
+    "merchant_long": -83.947338,
+    "city_population": 133,
+    "transactions": 403
+  },
+  "Ruidoso, NM": {
+    "merchant_lat": 33.344178,
+    "merchant_long": -105.685608,
+    "city_population": 8874,
+    "transactions": 1249
+  },
+  "Sacramento, CA": {
+    "merchant_lat": 38.723551,
+    "merchant_long": -121.35961,
+    "city_population": 757530,
+    "transactions": 470
+  },
+  "Saint Louis, MO": {
+    "merchant_lat": 38.60511,
+    "merchant_long": -90.468396,
+    "city_population": 927396,
+    "transactions": 843
+  },
+  "Saint Paul, MN": {
+    "merchant_lat": 44.999157,
+    "merchant_long": -92.960279,
+    "city_population": 753116,
+    "transactions": 1674
+  },
+  "San Antonio, TX": {
+    "merchant_lat": 29.386715,
+    "merchant_long": -98.475745,
+    "city_population": 1595797,
+    "transactions": 2073
+  },
+  "San Jose, CA": {
+    "merchant_lat": 37.293089,
+    "merchant_long": -121.802646,
+    "city_population": 973849,
+    "transactions": 1210
+  },
+  "Spencer, SD": {
+    "merchant_lat": 43.7631,
+    "merchant_long": -97.5978,
+    "city_population": 343,
+    "transactions": 2063
+  },
+  "Spirit Lake, ID": {
+    "merchant_lat": 48.036361,
+    "merchant_long": -116.903492,
+    "city_population": 4161,
+    "transactions": 398
+  },
+  "Surrency, GA": {
+    "merchant_lat": 31.646783,
+    "merchant_long": -82.20458,
+    "city_population": 1324,
+    "transactions": 1639
+  },
+  "Sutherland, NE": {
+    "merchant_lat": 41.179419,
+    "merchant_long": -101.156878,
+    "city_population": 1789,
+    "transactions": 2469
+  },
+  "Tallmansville, WV": {
+    "merchant_lat": 38.841125,
+    "merchant_long": -80.16156,
+    "city_population": 571,
+    "transactions": 1644
+  },
+  "Thrall, TX": {
+    "merchant_lat": 30.587276,
+    "merchant_long": -97.290616,
+    "city_population": 1766,
+    "transactions": 2467
+  },
+  "Tickfaw, LA": {
+    "merchant_lat": 30.538372,
+    "merchant_long": -90.448374,
+    "city_population": 8512,
+    "transactions": 816
+  },
+  "Trenton, TX": {
+    "merchant_lat": 33.501034,
+    "merchant_long": -96.279954,
+    "city_population": 2211,
+    "transactions": 412
+  },
+  "Tyaskin, MD": {
+    "merchant_lat": 38.28712,
+    "merchant_long": -75.856956,
+    "city_population": 470,
+    "transactions": 1659
+  },
+  "University, MS": {
+    "merchant_lat": 34.338326,
+    "merchant_long": -89.583856,
+    "city_population": 4198,
+    "transactions": 1245
+  },
+  "Utica, PA": {
+    "merchant_lat": 41.498513,
+    "merchant_long": -79.946765,
+    "city_population": 1102,
+    "transactions": 1234
+  },
+  "Valdosta, GA": {
+    "merchant_lat": 30.960436,
+    "merchant_long": -83.21904,
+    "city_population": 94325,
+    "transactions": 1235
+  },
+  "Vancouver, WA": {
+    "merchant_lat": 45.679895,
+    "merchant_long": -122.6602,
+    "city_population": 299480,
+    "transactions": 390
+  },
+  "Vero Beach, FL": {
+    "merchant_lat": 27.62679,
+    "merchant_long": -80.433007,
+    "city_population": 105638,
+    "transactions": 1270
+  },
+  "West Frankfort, IL": {
+    "merchant_lat": 37.802621,
+    "merchant_long": -88.827274,
+    "city_population": 12626,
+    "transactions": 13
+  },
+  "Wilmington, NC": {
+    "merchant_lat": 34.25844,
+    "merchant_long": -77.872222,
+    "city_population": 186140,
+    "transactions": 2525
+  },
+  "Winger, MN": {
+    "merchant_lat": 47.534448,
+    "merchant_long": -95.965926,
+    "city_population": 516,
+    "transactions": 1685
+  },
+  "Wittenberg, WI": {
+    "merchant_lat": 44.801652,
+    "merchant_long": -89.162335,
+    "city_population": 3223,
+    "transactions": 413
+  },
+  "Woodville, AL": {
+    "merchant_lat": 34.677586,
+    "merchant_long": -86.271265,
+    "city_population": 3395,
+    "transactions": 1729
+  }
+}

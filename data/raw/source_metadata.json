@@ -1,0 +1,35 @@
+{
+  "created_at_utc": "2026-11-27T05:41:23.875813+00:00",
+  "source_name": "Sparkov Synthetic Credit Card Transactions (public mirror)",
+  "source_url": "https://huggingface.co/datasets/santosh3110/credit_card_fraud_transactions/resolve/main/credit_card_fraud_transactions.zip",
+  "source_license": "Apache-2.0 (declared by the Hugging Face dataset repository)",
+  "source_is_synthetic": true,
+  "original_rows": 1048575,
+  "original_customers": 943,
+  "original_fraud": 6006,
+  "original_fraud_rate": 0.005727773406766326,
+  "invalid_source_timestamps_removed": 0,
+  "sampled_rows": 126337,
+  "sampled_customers": 100,
+  "sampled_fraud": 545,
+  "sampled_fraud_rate": 0.0043138589645155415,
+  "sampling_method": "Random sample of customers with a fixed seed; every transaction for each selected customer is retained so behavioural history is intact.",
+  "seed": 42,
+  "requested_customers": 100,
+  "columns_dropped_for_privacy": [
+    "first",
+    "last",
+    "street",
+    "zip",
+    "job",
+    "dob",
+    "unix_time",
+    "Unnamed: 0"
+  ],
+  "notes": [
+    "The source is a public synthetic fraud dataset, not real bank records.",
+    "Merchant names in the source all begin with 'fraud_'; the prefix was removed.",
+    "Customer age is derived from date of birth at transaction time.",
+    "City coordinates are mean merchant coordinates from the sampled data and are used only by the demo form."
+  ]
+}

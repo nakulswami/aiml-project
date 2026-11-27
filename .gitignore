@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local configuration and secrets
+.env
+.env.*
+instance/
+*.db
+*.sqlite3
+
+# Large generated data (rebuild with scripts.run_pipeline)
+data/processed/
+data/splits/
+outputs/reports/test_predictions.csv
+outputs/reports/test_anomaly_scores.csv
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
