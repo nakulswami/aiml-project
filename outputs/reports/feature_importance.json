@@ -1,0 +1,207 @@
+{
+  "generated_at_utc": "2026-11-27T06:14:17.248465+00:00",
+  "method": "Permutation importance (average precision) on a reproducible sample of 1,200 held-out test transactions.",
+  "sample_size": 1200,
+  "n_repeats": 3,
+  "features": [
+    {
+      "feature": "merchant_category",
+      "label": "Merchant category",
+      "importance_mean": 0.23827110389610384,
+      "importance_std": 0.06823986068468071
+    },
+    {
+      "feature": "is_night",
+      "label": "Is night",
+      "importance_mean": 0.06716631715664223,
+      "importance_std": 0.02723290959779499
+    },
+    {
+      "feature": "customer_age",
+      "label": "Customer age",
+      "importance_mean": 0.024484427609427557,
+      "importance_std": 0.0045830995076905695
+    },
+    {
+      "feature": "hour_deviation",
+      "label": "Hour deviation",
+      "importance_mean": 0.022876082251082213,
+      "importance_std": 0.009796483502819161
+    },
+    {
+      "feature": "txn_hour",
+      "label": "Txn hour",
+      "importance_mean": 0.017803839678839656,
+      "importance_std": 0.006206263412680767
+    },
+    {
+      "feature": "txn_velocity_24h",
+      "label": "Txn velocity 24h",
+      "importance_mean": 0.01215277777777779,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "prior_txn_count",
+      "label": "Prior txn count",
+      "importance_mean": 0.009953703703703668,
+      "importance_std": 0.01637557656656759
+    },
+    {
+      "feature": "city_population",
+      "label": "City population",
+      "importance_mean": 0.003030303030303013,
+      "importance_std": 0.004285495643554809
+    },
+    {
+      "feature": "prior_avg_amount",
+      "label": "Prior avg amount",
+      "importance_mean": 0.003030303030303013,
+      "importance_std": 0.004285495643554809
+    },
+    {
+      "feature": "prior_avg_distance_km",
+      "label": "Prior avg distance (km)",
+      "importance_mean": 0.003030303030303013,
+      "importance_std": 0.004285495643554809
+    },
+    {
+      "feature": "category_familiarity",
+      "label": "Category familiarity",
+      "importance_mean": 0.003030303030303013,
+      "importance_std": 0.004285495643554809
+    },
+    {
+      "feature": "txn_day_of_week",
+      "label": "Txn day of week",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "is_weekend",
+      "label": "Is weekend",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "city_familiarity",
+      "label": "City familiarity",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "is_new_merchant",
+      "label": "Is new merchant",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "is_new_city",
+      "label": "Is new city",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "is_new_state",
+      "label": "Is new state",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "is_unusual_hour",
+      "label": "Is unusual hour",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "has_history",
+      "label": "Has history",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "gender",
+      "label": "Gender",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "prior_std_amount",
+      "label": "Prior std amount",
+      "importance_mean": -0.0011574074074074032,
+      "importance_std": 0.011369723787261869
+    },
+    {
+      "feature": "merchant_familiarity",
+      "label": "Merchant familiarity",
+      "importance_mean": -0.005208333333333333,
+      "importance_std": 0.00736569563735987
+    },
+    {
+      "feature": "amount_deviation_pct",
+      "label": "Amount deviation pct",
+      "importance_mean": -0.007407407407407455,
+      "importance_std": 0.005237828008789275
+    },
+    {
+      "feature": "amount_deviation_ratio",
+      "label": "Amount deviation ratio",
+      "importance_mean": -0.011111111111111183,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "amount_zscore",
+      "label": "Amount zscore",
+      "importance_mean": -0.011111111111111183,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "distance_deviation_ratio",
+      "label": "Distance deviation ratio",
+      "importance_mean": -0.012594696969696987,
+      "importance_std": 0.004285495643554809
+    },
+    {
+      "feature": "amount_log",
+      "label": "Amount log",
+      "importance_mean": -0.015625,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "distance_from_home_km",
+      "label": "Distance from home (km)",
+      "importance_mean": -0.015625,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "hours_since_last_txn",
+      "label": "Hours since last txn",
+      "importance_mean": -0.016319444444444515,
+      "importance_std": 0.00736569563735987
+    },
+    {
+      "feature": "state",
+      "label": "State",
+      "importance_mean": -0.018750000000000006,
+      "importance_std": 0.016731644171051063
+    },
+    {
+      "feature": "amount",
+      "label": "Amount",
+      "importance_mean": -0.026157407407407463,
+      "importance_std": 0.012055941351851633
+    }
+  ],
+  "top_features": [
+    "merchant_category",
+    "is_night",
+    "customer_age",
+    "hour_deviation",
+    "txn_hour",
+    "txn_velocity_24h",
+    "prior_txn_count",
+    "city_population",
+    "prior_avg_amount",
+    "prior_avg_distance_km"
+  ],
+  "note": "Permutation importance describes this model on this dataset. It is not causal and can understate correlated features."
+}

@@ -1,0 +1,38 @@
+{
+  "rows_before": 126337,
+  "rows_after": 126337,
+  "rows_removed": 0,
+  "fraud_before": 545,
+  "fraud_after": 545,
+  "fraud_rate_after": 0.0043138589645155415,
+  "missing_values_before": {},
+  "exact_duplicates_removed": 0,
+  "duplicate_transaction_ids_removed": 0,
+  "invalid_timestamps_removed": 0,
+  "invalid_or_impossible_amounts_removed": 0,
+  "invalid_targets_removed": 0,
+  "invalid_customer_ages_imputed": 0,
+  "invalid_city_populations_imputed": 0,
+  "customer_age_median_used": 24.9,
+  "city_population_median_used": 2807.0,
+  "categorical_values_normalised_or_replaced": {
+    "merchant_category": 0,
+    "state": 0
+  },
+  "decisions": [
+    "Exact duplicate rows were removed (keep first).",
+    "Duplicate transaction IDs were removed (keep first).",
+    "Rows with unparseable timestamps were removed because chronological order is required.",
+    "Rows with missing, non-positive or above-$1,000,000 amounts were removed as invalid.",
+    "Rows with a target other than 0/1 were removed.",
+    "Customer ages outside 18-100 were treated as missing and imputed with the median.",
+    "Negative city populations were treated as missing and imputed with the median.",
+    "Invalid coordinates were set to missing; distance features then fall back to the pipeline imputer.",
+    "Merchant names had the source's universal 'fraud_' prefix removed.",
+    "Unknown merchant categories, states and genders use explicit fallback labels."
+  ],
+  "class_distribution_after": {
+    "legitimate": 125792,
+    "fraud": 545
+  }
+}

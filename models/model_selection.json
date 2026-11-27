@@ -1,0 +1,301 @@
+{
+  "created_at_utc": "2026-11-27T06:13:45.578428+00:00",
+  "best_model_key": "random_forest",
+  "best_model_name": "Random Forest",
+  "selection_basis": "5-fold stratified cross-validation on the training set; F1 (fraud class) primary, recall first tie-breaker, ROC-AUC second.",
+  "decision_threshold": 0.5,
+  "random_state": 42,
+  "cv_folds": 5,
+  "feature_columns": [
+    "amount",
+    "amount_log",
+    "customer_age",
+    "city_population",
+    "txn_hour",
+    "txn_day_of_week",
+    "is_weekend",
+    "is_night",
+    "distance_from_home_km",
+    "prior_txn_count",
+    "prior_avg_amount",
+    "prior_std_amount",
+    "amount_deviation_ratio",
+    "amount_zscore",
+    "amount_deviation_pct",
+    "hour_deviation",
+    "prior_avg_distance_km",
+    "distance_deviation_ratio",
+    "merchant_familiarity",
+    "city_familiarity",
+    "category_familiarity",
+    "txn_velocity_24h",
+    "hours_since_last_txn",
+    "is_new_merchant",
+    "is_new_city",
+    "is_new_state",
+    "is_unusual_hour",
+    "has_history",
+    "merchant_category",
+    "gender",
+    "state"
+  ],
+  "numeric_features": [
+    "amount",
+    "amount_log",
+    "customer_age",
+    "city_population",
+    "txn_hour",
+    "txn_day_of_week",
+    "is_weekend",
+    "is_night",
+    "distance_from_home_km",
+    "prior_txn_count",
+    "prior_avg_amount",
+    "prior_std_amount",
+    "amount_deviation_ratio",
+    "amount_zscore",
+    "amount_deviation_pct",
+    "hour_deviation",
+    "prior_avg_distance_km",
+    "distance_deviation_ratio",
+    "merchant_familiarity",
+    "city_familiarity",
+    "category_familiarity",
+    "txn_velocity_24h",
+    "hours_since_last_txn",
+    "is_new_merchant",
+    "is_new_city",
+    "is_new_state",
+    "is_unusual_hour",
+    "has_history"
+  ],
+  "categorical_features": [
+    "merchant_category",
+    "gender",
+    "state"
+  ],
+  "transformed_feature_names": [
+    "amount",
+    "amount_log",
+    "customer_age",
+    "city_population",
+    "txn_hour",
+    "txn_day_of_week",
+    "is_weekend",
+    "is_night",
+    "distance_from_home_km",
+    "prior_txn_count",
+    "prior_avg_amount",
+    "prior_std_amount",
+    "amount_deviation_ratio",
+    "amount_zscore",
+    "amount_deviation_pct",
+    "hour_deviation",
+    "prior_avg_distance_km",
+    "distance_deviation_ratio",
+    "merchant_familiarity",
+    "city_familiarity",
+    "category_familiarity",
+    "txn_velocity_24h",
+    "hours_since_last_txn",
+    "is_new_merchant",
+    "is_new_city",
+    "is_new_state",
+    "is_unusual_hour",
+    "has_history",
+    "merchant_category_entertainment",
+    "merchant_category_food_dining",
+    "merchant_category_gas_transport",
+    "merchant_category_grocery_net",
+    "merchant_category_grocery_pos",
+    "merchant_category_health_fitness",
+    "merchant_category_home",
+    "merchant_category_kids_pets",
+    "merchant_category_misc_net",
+    "merchant_category_misc_pos",
+    "merchant_category_personal_care",
+    "merchant_category_shopping_net",
+    "merchant_category_shopping_pos",
+    "merchant_category_travel",
+    "gender_F",
+    "gender_M",
+    "state_AL",
+    "state_AR",
+    "state_CA",
+    "state_CO",
+    "state_CT",
+    "state_FL",
+    "state_GA",
+    "state_IA",
+    "state_ID",
+    "state_IL",
+    "state_IN",
+    "state_KY",
+    "state_LA",
+    "state_MD",
+    "state_ME",
+    "state_MI",
+    "state_MN",
+    "state_MO",
+    "state_MS",
+    "state_NC",
+    "state_NE",
+    "state_NH",
+    "state_NJ",
+    "state_NM",
+    "state_NY",
+    "state_OH",
+    "state_PA",
+    "state_SC",
+    "state_SD",
+    "state_TN",
+    "state_TX",
+    "state_VT",
+    "state_WA",
+    "state_WI",
+    "state_WV",
+    "state_WY"
+  ],
+  "train_rows": 101069,
+  "train_fraud": 436,
+  "model_names": {
+    "logistic_regression": "Logistic Regression",
+    "decision_tree": "Decision Tree",
+    "random_forest": "Random Forest"
+  },
+  "cv_results": {
+    "logistic_regression": {
+      "accuracy": {
+        "cv_mean": 0.9241903489389403,
+        "cv_std": 0.0038388538268066983,
+        "train_mean": 0.9245960765110455
+      },
+      "precision": {
+        "cv_mean": 0.04924514581109525,
+        "cv_std": 0.0019212739103538399,
+        "train_mean": 0.05170607856840287
+      },
+      "recall": {
+        "cv_mean": 0.9036311389759666,
+        "cv_std": 0.022657262543004122,
+        "train_mean": 0.9495422059743767
+      },
+      "f1": {
+        "cv_mean": 0.09338892779831982,
+        "cv_std": 0.0034430074913078357,
+        "train_mean": 0.09806767283503351
+      },
+      "roc_auc": {
+        "cv_mean": 0.970461188338976,
+        "cv_std": 0.002331247817232078,
+        "train_mean": 0.9821544426048883
+      },
+      "pr_auc": {
+        "cv_mean": 0.24778935832763374,
+        "cv_std": 0.022443777868165416,
+        "train_mean": 0.2543403777705814
+      },
+      "fit_time_mean_seconds": 4.996395778656006
+    },
+    "decision_tree": {
+      "accuracy": {
+        "cv_mean": 0.9687242909124482,
+        "cv_std": 0.003352603142387368,
+        "train_mean": 0.9700254376679212
+      },
+      "precision": {
+        "cv_mean": 0.11071949547839144,
+        "cv_std": 0.01062339276887863,
+        "train_mean": 0.12651582590246407
+      },
+      "recall": {
+        "cv_mean": 0.8785005224660397,
+        "cv_std": 0.02839260442365906,
+        "train_mean": 0.9988538681948423
+      },
+      "f1": {
+        "cv_mean": 0.1964496516535609,
+        "cv_std": 0.016642528052379407,
+        "train_mean": 0.22443289815471407
+      },
+      "roc_auc": {
+        "cv_mean": 0.932629054594603,
+        "cv_std": 0.013836776595989968,
+        "train_mean": 0.9949747292579982
+      },
+      "pr_auc": {
+        "cv_mean": 0.4486553749383522,
+        "cv_std": 0.03278310828415532,
+        "train_mean": 0.5403401971170577
+      },
+      "fit_time_mean_seconds": 2.4456381797790527
+    },
+    "random_forest": {
+      "accuracy": {
+        "cv_mean": 0.9973681303321174,
+        "cv_std": 0.0005230123155373276,
+        "train_mean": 0.9991490963822709
+      },
+      "precision": {
+        "cv_mean": 0.7042888564480105,
+        "cv_std": 0.07704063770804752,
+        "train_mean": 0.8355745401845376
+      },
+      "recall": {
+        "cv_mean": 0.6858150470219435,
+        "cv_std": 0.027312983497448165,
+        "train_mean": 1.0
+      },
+      "f1": {
+        "cv_mean": 0.6939624186655964,
+        "cv_std": 0.05031596475862085,
+        "train_mean": 0.9103336144138788
+      },
+      "roc_auc": {
+        "cv_mean": 0.9903461919153141,
+        "cv_std": 0.005777023651958839,
+        "train_mean": 0.9999732110224961
+      },
+      "pr_auc": {
+        "cv_mean": 0.764562546712927,
+        "cv_std": 0.02417765834250332,
+        "train_mean": 0.9935485137101976
+      },
+      "fit_time_mean_seconds": 19.47659420967102
+    }
+  },
+  "selected_model_cv": {
+    "accuracy": {
+      "cv_mean": 0.9973681303321174,
+      "cv_std": 0.0005230123155373276,
+      "train_mean": 0.9991490963822709
+    },
+    "precision": {
+      "cv_mean": 0.7042888564480105,
+      "cv_std": 0.07704063770804752,
+      "train_mean": 0.8355745401845376
+    },
+    "recall": {
+      "cv_mean": 0.6858150470219435,
+      "cv_std": 0.027312983497448165,
+      "train_mean": 1.0
+    },
+    "f1": {
+      "cv_mean": 0.6939624186655964,
+      "cv_std": 0.05031596475862085,
+      "train_mean": 0.9103336144138788
+    },
+    "roc_auc": {
+      "cv_mean": 0.9903461919153141,
+      "cv_std": 0.005777023651958839,
+      "train_mean": 0.9999732110224961
+    },
+    "pr_auc": {
+      "cv_mean": 0.764562546712927,
+      "cv_std": 0.02417765834250332,
+      "train_mean": 0.9935485137101976
+    },
+    "fit_time_mean_seconds": 19.47659420967102
+  },
+  "note": "The held-out test set was not used for model selection. It is evaluated only after this step."
+}

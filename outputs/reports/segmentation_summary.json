@@ -1,0 +1,77 @@
+{
+  "generated_at_utc": "2026-11-27T06:14:12.308751+00:00",
+  "method": "K-Means",
+  "n_clusters": 4,
+  "customers": 100,
+  "features_used": [
+    "transaction_count",
+    "avg_amount",
+    "std_amount",
+    "avg_hour",
+    "unique_merchants",
+    "unique_cities",
+    "night_share",
+    "weekend_share",
+    "avg_velocity",
+    "avg_distance_km"
+  ],
+  "cluster_summary": [
+    {
+      "segment": 0,
+      "customers": 3,
+      "avg_transaction_count": 115.667,
+      "avg_amount": 352.011,
+      "avg_hour": 12.743,
+      "avg_unique_merchants": 90.333,
+      "avg_unique_cities": 1.0,
+      "night_share": 0.689,
+      "weekend_share": 0.097,
+      "avg_velocity": 4.066,
+      "avg_distance_km": 77.496
+    },
+    {
+      "segment": 1,
+      "customers": 44,
+      "avg_transaction_count": 628.182,
+      "avg_amount": 70.636,
+      "avg_hour": 11.617,
+      "avg_unique_merchants": 371.841,
+      "avg_unique_cities": 1.0,
+      "night_share": 0.252,
+      "weekend_share": 0.352,
+      "avg_velocity": 2.081,
+      "avg_distance_km": 75.991
+    },
+    {
+      "segment": 2,
+      "customers": 51,
+      "avg_transaction_count": 1432.569,
+      "avg_amount": 68.68,
+      "avg_hour": 13.482,
+      "avg_unique_merchants": 566.02,
+      "avg_unique_cities": 1.039,
+      "night_share": 0.224,
+      "weekend_share": 0.375,
+      "avg_velocity": 4.849,
+      "avg_distance_km": 76.521
+    },
+    {
+      "segment": 3,
+      "customers": 2,
+      "avg_transaction_count": 10.5,
+      "avg_amount": 537.901,
+      "avg_hour": 13.597,
+      "avg_unique_merchants": 10.5,
+      "avg_unique_cities": 1.0,
+      "night_share": 0.806,
+      "weekend_share": 0.917,
+      "avg_velocity": 4.139,
+      "avg_distance_km": 77.071
+    }
+  ],
+  "explained_variance_pca": [
+    0.34393887909772025,
+    0.21524544468207873
+  ],
+  "interpretation": "Segments describe transaction behaviour only. They are exploratory and do not prove that a customer or segment is fraudulent."
+}

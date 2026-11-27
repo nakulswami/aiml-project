@@ -1,0 +1,28 @@
+{
+  "generated_at_utc": "2026-11-27T06:14:11.898037+00:00",
+  "model": "IsolationForest",
+  "contamination": 0.01,
+  "n_estimators": 220,
+  "training_rows": 101069,
+  "test_rows": 25268,
+  "anomaly_rate_test": 0.011595694158619598,
+  "anomalies_flagged_test": 293,
+  "fraud_anomaly_rate": 0.5596330275229358,
+  "legitimate_anomaly_rate": 0.00922135220000795,
+  "overlap_with_fraud_label": {
+    "precision": 0.20819112627986347,
+    "recall": 0.5596330275229358,
+    "f1": 0.3034825870646766
+  },
+  "mean_anomaly_score": {
+    "fraud": 92.35963876436128,
+    "legitimate": 50.074320364856504
+  },
+  "score_quantiles_test": {
+    "p50": 50.228556728571576,
+    "p90": 90.3105799008598,
+    "p95": 95.12813028722948,
+    "p99": 99.10851002780278
+  },
+  "interpretation": "Isolation Forest flags unusual transactions, not proven fraud. The overlap metrics are descriptive only; the anomaly detector is not trained on fraud labels and must not be presented as a classifier."
+}

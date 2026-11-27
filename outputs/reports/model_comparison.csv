@@ -1,0 +1,4 @@
+model,display_name,accuracy,precision,recall,f1,roc_auc,pr_auc,cv_f1_mean,cv_recall_mean,true_positive,false_positive,false_negative,true_negative
+random_forest,Random Forest,0.9973,0.6721,0.7523,0.71,0.991,0.823,0.694,0.6858,82,40,27,25119
+decision_tree,Decision Tree,0.9666,0.1036,0.8807,0.1853,0.9356,0.4166,0.1964,0.8785,96,831,13,24328
+logistic_regression,Logistic Regression,0.9241,0.0498,0.9174,0.0945,0.9793,0.3234,0.0934,0.9036,100,1908,9,23251
