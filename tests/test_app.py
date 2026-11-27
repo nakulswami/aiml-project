@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from scripts.database import delete_prediction, list_predictions
+from scripts.database import delete_prediction, get_prediction, list_predictions
 
 
 def test_main_pages_render(client) -> None:
@@ -57,6 +57,28 @@ def test_api_predict_valid(client, sample_transaction) -> None:
     assert payload["explanation"]["top_contributions"]
 
 
+def test_api_predict_new_customer(client) -> None:
+    payload = {
+        "customer_id": "NEW-CUST-001",
+        "amount": 640.0,
+        "timestamp": "2026-03-01T02:30",
+        "merchant": "Unknown Night Shop",
+        "merchant_category": "shopping_net",
+        "city": "Austin",
+        "state": "TX",
+        "customer_age": 29,
+        "gender": "F",
+    }
+    response = client.post("/api/predict", json=payload)
+    assert response.status_code == 200
+    result = response.get_json()
+    assert result["customer_type"] == "new"
+    assert result["customer"] is None
+    assert result["behaviour"]["has_history"] is False
+    assert result["risk"]["weights_used"]["behaviour"] == 0.0
+    assert "New customer" in result["risk"]["method"]
+
+
 def test_api_predict_rejects_bad_payload(client) -> None:
     response = client.post("/api/predict", json={"customer_id": "123", "amount": 0})
     assert response.status_code == 400
@@ -76,6 +98,40 @@ def test_analyze_post_saves_and_renders(client, sample_transaction) -> None:
         assert b"Combined risk assessment" in response.data
         after = {record["id"] for record in list_predictions(limit=500)}
         assert len(after - before) == 1
+    finally:
+        after = {record["id"] for record in list_predictions(limit=500)}
+        for record_id in after - before:
+            delete_prediction(record_id)
+
+
+def test_analyze_new_customer_post_saves_and_renders(client) -> None:
+    before = {record["id"] for record in list_predictions(limit=500)}
+    form = {
+        "customer_id": "__new__",
+        "new_customer_id": "NEW-CUST-002",
+        "amount": "320.00",
+        "timestamp": "2026-03-02T23:15",
+        "merchant": "New Merchant",
+        "merchant_category": "misc_net",
+        "city": "Austin",
+        "state": "TX",
+        "customer_age": "41",
+        "gender": "M",
+        "prior_txns_24h": "0",
+    }
+    try:
+        response = client.post("/analyze", data=form, follow_redirects=True)
+        assert response.status_code == 200
+        assert b"Combined risk assessment" in response.data
+        assert b"New customer" in response.data
+        after = {record["id"] for record in list_predictions(limit=500)}
+        new_ids = after - before
+        assert len(new_ids) == 1
+        record = get_prediction(next(iter(new_ids)))
+        assert record is not None
+        assert record["payload"]["transaction"]["customer_id"] == "NEW-CUST-002"
+        assert record["payload"]["customer_type"] == "new"
+        assert record["payload"]["customer"] is None
     finally:
         after = {record["id"] for record in list_predictions(limit=500)}
         for record_id in after - before:

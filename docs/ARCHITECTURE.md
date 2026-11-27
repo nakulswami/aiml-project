@@ -79,6 +79,21 @@ sequenceDiagram
     F-->>U: result page
 ```
 
+### New-customer path
+
+The form and `/api/predict` accept any `customer_id`. If the ID is not present in
+`models/customer_profiles.joblib`, `FraudPredictor` treats it as a new customer:
+
+- no behavioural baseline is loaded, so `analyze_behaviour` returns `has_history=False`;
+- history-dependent features stay missing and are handled by the fitted imputer;
+- `combine_risk` sets the behavioural weight to zero and renormalises the model/anomaly weights to
+  86.7%/13.3%;
+- optional `customer_age` (18–100) and `gender` (`F`/`M`) can be supplied; otherwise the inference
+  defaults are age 35 and unknown gender.
+
+The form shows this path as **New customer (no history)** and sends a synthetic `__new__` selector
+value plus the real ID in `new_customer_id`; the Flask route maps it before calling the predictor.
+
 ## Module responsibilities
 
 | Module | Responsibility |

@@ -31,7 +31,10 @@ the results through an interactive dashboard with prediction history and local e
 - **Explainability:** global permutation importance plus local occlusion sensitivity for each score.
 - **Working Flask app:** Overview, Transaction Analysis, History, Model Insights and Behavioural
   Insights, backed by SQLite and a JSON API.
-- **42 passing tests** covering schema, cleaning, leakage controls, splitting, model artifacts,
+- **Existing and new customers:** score one of the 100 sampled customers with a behavioural
+  baseline, or a brand-new customer with no history; the risk score reweights the model and
+  anomaly signals for new customers.
+- **45 passing tests** covering schema, cleaning, leakage controls, splitting, model artifacts,
   risk scoring, predictor, database and Flask routes.
 
 ---
@@ -41,7 +44,7 @@ the results through an interactive dashboard with prediction history and local e
 | Page | What it shows |
 | --- | --- |
 | **Overview** | Dataset KPIs, selected model, fraud patterns, provenance, recent scores |
-| **Transaction Analysis** | Score one transaction with risk gauge, model probability, behaviour, anomaly and local explanations |
+| **Transaction Analysis** | Score an existing or new customer with risk gauge, model probability, behaviour, anomaly and local explanations |
 | **History** | SQLite audit trail with risk-band filters, detail replay and deletion |
 | **Model Insights** | CV and held-out metrics, confusion matrices, ROC/PR curves, permutation importance, limitations |
 | **Behavioural Insights** | Customer profiles, deviation scores, indicator frequencies and baseline detail |
@@ -243,20 +246,42 @@ preprocessor or choose the model, and evaluated only after the winner is frozen.
 ## Dashboard usage
 
 1. Open **Transaction Analysis**.
-2. Choose one of the 100 customers; city/state and baseline fields are filled automatically.
-3. Enter amount, timestamp, merchant and category. Optionally enter transactions in the last 24 h.
-4. Submit to see:
+2. Choose one of the 100 sampled customers, or select **New customer (no history)** / click
+   **New customer**. For an existing customer, city/state and baseline fields are filled
+   automatically.
+3. For a new customer, enter an ID or name and optionally age and gender. No historical baseline
+   is required; the model uses its new-customer fallbacks (age 35, unknown gender) and the risk
+   score reweights the model and anomaly signals.
+4. Enter amount, timestamp, merchant, category and location. Optionally enter transactions in the
+   last 24 h.
+5. Submit to see:
    - combined 0–100 risk score and band;
    - Random Forest probability;
-   - behavioural indicators with severities;
+   - behavioural indicators with severities (or a “no baseline” note for new customers);
    - Isolation Forest percentile;
    - top local feature contributions;
-   - the customer's historical baseline.
-5. Every score is saved in **History**; open a record to replay the stored payload.
+   - the customer's historical baseline, when one exists.
+6. Every score is saved in **History**; open a record to replay the stored payload.
 
 The two example buttons load a real held-out transaction's amount/merchant/category/customer and
 replay it at today's date, preserving the original time of day. This keeps the saved end-of-training
-customer profile in the correct “latest known baseline” role.
+customer profile in the correct “latest known baseline” role. The **New customer** shortcut opens the
+same form in new-customer mode with a blank history.
+
+### New-customer fallbacks
+
+A customer ID that is not in `models/customer_profiles.joblib` is treated as a new customer:
+
+- `prior_txn_count = 0` and all history-dependent features are missing, so the pipeline imputes them;
+- behavioural comparison is skipped and the behavioural weight becomes 0;
+- model and anomaly weights are renormalised to **86.7% / 13.3%**;
+- age defaults to 35 and gender to `Unknown` unless supplied in the form/API;
+- distance from home is unavailable unless coordinates are supplied, and is imputed by the pipeline.
+
+This is a deliberate cold-start behaviour, not a claim that new customers are safe. A new customer
+can still be flagged by the model or the anomaly detector.
+
+![New customer analysis](docs/screenshots/analyze-new-customer.jpeg)
 
 ### Risk score
 
@@ -296,6 +321,10 @@ Invoke-RestMethod `
   -Body $body
 ```
 
+Use any `customer_id` that is **not** one of the 100 sampled customers to score a new customer.
+`customer_age` (18–100) and `gender` (`F`/`M`) are optional; the response includes
+`"customer_type": "new"` and `"customer": null`. City and state are still required.
+
 Endpoints:
 
 | Method | Path | Purpose |
@@ -312,7 +341,7 @@ Endpoints:
 python -m pytest -q
 ```
 
-Recorded result: **42 passed**. The suite covers:
+Recorded result: **45 passed**. The suite covers:
 
 - committed CSV shape, schema, target and validation errors;
 - cleaning repairs and duplicate/invalid-row handling;
@@ -321,9 +350,9 @@ Recorded result: **42 passed**. The suite covers:
 - stratified splitting with disjoint transaction IDs;
 - saved model probability validity and evaluation-report consistency;
 - risk bands, weight renormalisation and threshold escalation;
-- predictor success/error paths and new-customer handling;
+- predictor success/error paths, new-customer handling and age validation;
 - SQLite history round-trip, filters, deletion and clearing;
-- Flask pages, 404, health/model-info, JSON prediction and analyze-and-save flow.
+- Flask pages, 404, health/model-info, JSON prediction, new-customer API and analyze-and-save flow.
 
 ---
 
@@ -351,7 +380,7 @@ Justice Chain/
 ├── scripts/                    data, ML, analytics and pipeline modules
 ├── static/                     CSS, JS and published figures
 ├── templates/                  Jinja dashboard pages
-├── tests/                      42 pytest tests
+├── tests/                      45 pytest tests
 ├── requirements.txt
 └── README.md
 ```

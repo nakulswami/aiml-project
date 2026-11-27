@@ -68,6 +68,9 @@ no real bank records or direct identifiers are included. See `data/raw/README.md
 - **Class imbalance:** fraud is 0.431%; accuracy is misleading, and precision/recall trade-offs
   matter more than headline accuracy.
 - **Missing signals:** no device, IP, chargeback, merchant-risk or payment-method data.
+- **New customers:** a customer outside the 100 sampled profiles has no behavioural baseline. Age
+  defaults to 35 and gender to `Unknown` unless supplied; model/anomaly weights are renormalised to
+  86.7%/13.3%. This cold-start path is a fallback, not evidence that the customer is safe.
 - **Heuristic risk score:** weights (65/25/10) are a design choice, not a learned calibration.
 - **Explanations:** permutation importance is model-specific; occlusion sensitivity is local and
   not causal.

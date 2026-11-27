@@ -26,6 +26,9 @@
             {% else %}
             <span class="pill pill-teal">Model does not flag fraud</span>
             {% endif %}
+            {% if not customer %}
+            <span class="pill pill-muted">New customer · no baseline</span>
+            {% endif %}
         </div>
     </div>
 </div>
@@ -99,6 +102,12 @@
             <div><dt>Typical hour</dt><dd>{{ customer.get('typical_hour_start', 0) }}:00–{{ customer.get('typical_hour_end', 0) }}:00</dd></div>
             <div><dt>Home</dt><dd>{{ customer.get('home_city', '-') }}, {{ customer.get('home_state', '-') }}</dd></div>
             <div><dt>Avg distance</dt><dd>{{ customer.get('avg_distance_km', 0) }} km</dd></div>
+        </div>
+        {% else %}
+        <div class="divider"></div>
+        <div class="callout">
+            <strong>New customer.</strong> No historical transactions are available, so behavioural
+            deviations cannot be computed. The risk score reweights the model and anomaly signals.
         </div>
         {% endif %}
     </div>

@@ -43,6 +43,21 @@ def test_predictor_accepts_new_customer_without_history(predictor) -> None:
     assert result["prediction"]["fraud_probability"] >= 0
 
 
+def test_predictor_rejects_invalid_new_customer_age(predictor) -> None:
+    transaction = {
+        "customer_id": "9999999999999999",
+        "amount": 85.0,
+        "timestamp": "2026-03-01T12:00",
+        "merchant": "Corner Shop",
+        "merchant_category": "grocery_pos",
+        "city": "Austin",
+        "state": "TX",
+        "customer_age": 12,
+    }
+    with pytest.raises(PredictionError, match="customer_age"):
+        predictor.predict(transaction)
+
+
 def test_predictor_rejects_invalid_amount(predictor, sample_transaction) -> None:
     broken = dict(sample_transaction, amount=0)
     with pytest.raises(PredictionError, match="amount"):

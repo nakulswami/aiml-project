@@ -20,17 +20,36 @@
         });
     }
 
-    // Fill customer baseline fields when a customer is selected.
+    // Toggle new-customer fields and fill baseline location for known customers.
     const customerSelect = document.getElementById("customer_id");
     if (customerSelect) {
+        const newPanel = document.getElementById("new-customer-panel");
+        const newId = document.getElementById("new_customer_id");
+        const newAge = document.getElementById("customer_age");
+        const newGender = document.getElementById("gender");
+
+        function syncCustomerMode(fillLocation) {
+            const isNew = customerSelect.value === "__new__";
+            if (newPanel) newPanel.hidden = !isNew;
+            [newId, newAge, newGender].forEach(function (field) {
+                if (field) field.disabled = !isNew;
+            });
+            if (newId) newId.required = isNew;
+
+            if (!isNew && fillLocation) {
+                const option = customerSelect.options[customerSelect.selectedIndex];
+                if (!option) return;
+                const city = document.getElementById("city");
+                const state = document.getElementById("state");
+                if (city && option.dataset.city) city.value = option.dataset.city;
+                if (state && option.dataset.state) state.value = option.dataset.state;
+            }
+        }
+
         customerSelect.addEventListener("change", function () {
-            const option = customerSelect.options[customerSelect.selectedIndex];
-            if (!option) return;
-            const city = document.getElementById("city");
-            const state = document.getElementById("state");
-            if (city && option.dataset.city) city.value = option.dataset.city;
-            if (state && option.dataset.state) state.value = option.dataset.state;
+            syncCustomerMode(true);
         });
+        syncCustomerMode(false);
     }
 
     // Client-side filter for the behavioural customer table.

@@ -90,6 +90,18 @@ def combine_risk(
 
     score = float(np.clip(weighted, 0.0, 100.0))
     band = risk_band(score)
+    if has_behaviour_history:
+        method = (
+            "Weighted heuristic: model probability (65%), behavioural deviation "
+            "(25%) and anomaly percentile (10%). Not a calibrated probability."
+        )
+    else:
+        method = (
+            "New customer: no behavioural baseline. Model probability "
+            f"({weights['model']:.1%}) and anomaly percentile "
+            f"({weights['anomaly']:.1%}) are reweighted. "
+            "Not a calibrated probability."
+        )
     return {
         "score": round(score, 1),
         "band": band["label"],
@@ -103,10 +115,7 @@ def combine_risk(
         },
         "weights_used": {key: round(value, 4) for key, value in weights.items()},
         "escalation": escalation,
-        "method": (
-            "Weighted heuristic: model probability (65%), behavioural deviation "
-            "(25%) and anomaly percentile (10%). Not a calibrated probability."
-        ),
+        "method": method,
     }
 
 

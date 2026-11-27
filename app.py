@@ -280,25 +280,37 @@ def create_app() -> Flask:
 
         if request.method == "GET":
             example = request.args.get("example")
-            if example in {"fraud", "legit"}:
+            if request.args.get("new") == "1":
+                prefill = {"customer_id": "__new__"}
+            elif example in {"fraud", "legit"}:
                 prefill = example_transaction(example) or {}
         else:
             form = request.form.to_dict()
             prefill = {key: value for key, value in form.items() if value != ""}
-            try:
-                result = get_predictor().predict(form)
-                result["record_id"] = save_prediction(result)
-                flash(
-                    f"Transaction scored and saved as record #{result['record_id']}.",
-                    "success",
-                )
-            except PredictionError as exc:
-                error = str(exc)
-            except FileNotFoundError:
-                error = "The trained model is missing. Run `python -m scripts.run_pipeline`."
-            except Exception as exc:  # pragma: no cover - defensive UI boundary
-                app.logger.exception("Prediction failed")
-                error = f"Could not score this transaction: {exc}"
+            if form.get("customer_id") == "__new__":
+                new_customer_id = str(form.get("new_customer_id") or "").strip()
+                if not new_customer_id:
+                    error = "Enter a customer ID or name for the new customer."
+                else:
+                    form["customer_id"] = new_customer_id
+            if error is None:
+                try:
+                    result = get_predictor().predict(form)
+                    result["record_id"] = save_prediction(result)
+                    flash(
+                        f"Transaction scored and saved as record #{result['record_id']}.",
+                        "success",
+                    )
+                except PredictionError as exc:
+                    error = str(exc)
+                except FileNotFoundError:
+                    error = (
+                        "The trained model is missing. "
+                        "Run `python -m scripts.run_pipeline`."
+                    )
+                except Exception as exc:  # pragma: no cover - defensive UI boundary
+                    app.logger.exception("Prediction failed")
+                    error = f"Could not score this transaction: {exc}"
 
         return render_template(
             "analyze.html",

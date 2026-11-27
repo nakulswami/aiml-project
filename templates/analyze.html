@@ -13,6 +13,7 @@
         </p>
     </div>
     <div class="head-actions">
+        <a class="btn btn-primary" href="{{ url_for('analyze', new='1') }}">New customer</a>
         <a class="btn btn-ghost" href="{{ url_for('history') }}">View history</a>
     </div>
 </div>
@@ -20,6 +21,7 @@
 <div class="example-row">
     <a class="btn btn-ghost btn-sm" href="{{ url_for('analyze', example='fraud') }}">Load a fraud-like example</a>
     <a class="btn btn-ghost btn-sm" href="{{ url_for('analyze', example='legit') }}">Load a legitimate example</a>
+    <a class="btn btn-ghost btn-sm" href="{{ url_for('analyze', new='1') }}">Start with a new customer</a>
     <span class="pill pill-muted">Examples are real held-out rows, replayed at today's date</span>
 </div>
 
@@ -42,6 +44,9 @@
                     <label for="customer_id">Customer *</label>
                     <select class="select" id="customer_id" name="customer_id" required>
                         <option value="">Select a customer…</option>
+                        <option value="__new__" {% if prefill.get('customer_id') == '__new__' %}selected{% endif %}>
+                            New customer (no history)
+                        </option>
                         {% for customer in customers %}
                         <option value="{{ customer.customer_id }}"
                                 data-city="{{ customer.home_city }}"
@@ -51,7 +56,38 @@
                         </option>
                         {% endfor %}
                     </select>
-                    <div class="help">Only the 100 sampled customers have behavioural baselines.</div>
+                    <div class="help">Pick one of the 100 sampled customers for a behavioural baseline, or choose “New customer” to score someone outside the dataset.</div>
+                </div>
+
+                <div class="field full" id="new-customer-panel" hidden>
+                    <div class="form-note" style="margin-top: 0;">
+                        <strong>New customer mode.</strong> No behavioural baseline exists, so the risk score
+                        reweights the model and anomaly signals. Age and gender are optional; the model
+                        defaults to age 35 and unknown gender.
+                    </div>
+                    <div class="form-grid" style="margin-top: 12px;">
+                        <div class="field full">
+                            <label for="new_customer_id">New customer ID / name *</label>
+                            <input class="input" type="text" id="new_customer_id" name="new_customer_id"
+                                   value="{{ prefill.get('new_customer_id', '') }}"
+                                   placeholder="e.g. NEW-CUST-001" disabled>
+                        </div>
+                        <div class="field">
+                            <label for="customer_age">Customer age (optional)</label>
+                            <input class="input" type="number" id="customer_age" name="customer_age"
+                                   min="18" max="100" step="1"
+                                   value="{{ prefill.get('customer_age', '') }}"
+                                   placeholder="18–100" disabled>
+                        </div>
+                        <div class="field">
+                            <label for="gender">Gender (optional)</label>
+                            <select class="select" id="gender" name="gender" disabled>
+                                <option value="">Not provided</option>
+                                <option value="F" {% if prefill.get('gender') == 'F' %}selected{% endif %}>F</option>
+                                <option value="M" {% if prefill.get('gender') == 'M' %}selected{% endif %}>M</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="field">
@@ -105,13 +141,14 @@
                     <label for="prior_txns_24h">Transactions in the previous 24 hours (optional)</label>
                     <input class="input" type="number" id="prior_txns_24h" name="prior_txns_24h" min="0" step="1"
                            value="{{ prefill.get('prior_txns_24h', '') }}" placeholder="Leave blank to use the customer's average">
-                    <div class="help">Used for the velocity indicator; blank falls back to the historical daily average.</div>
+                    <div class="help">Used for the velocity indicator; blank falls back to the historical daily average (0 for a new customer).</div>
                 </div>
             </div>
 
             <div class="form-note">
                 Customer age, gender, home coordinates and merchant coordinates are filled from the
-                selected customer/city lookup. The model uses prior-only historical features.
+                selected customer/city lookup. For a new customer, the fields above are used and no
+                historical baseline is available. The model still uses prior-only features.
             </div>
 
             <div class="form-actions">

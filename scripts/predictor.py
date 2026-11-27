@@ -169,9 +169,18 @@ class FraudPredictor:
             city_population = city_info.get("city_population")
 
         customer_age = transaction.get("customer_age")
-        if customer_age in (None, "") and profile:
-            customer_age = profile.get("customer_age")
-        gender = transaction.get("gender") or (profile or {}).get("gender") or "Unknown"
+        if customer_age in (None, ""):
+            customer_age = profile.get("customer_age") if profile else None
+        else:
+            customer_age = _to_float(customer_age, "customer_age")
+            if not 18 <= customer_age <= 100:
+                raise PredictionError("customer_age must be between 18 and 100.")
+
+        gender = str(
+            transaction.get("gender") or (profile or {}).get("gender") or "Unknown"
+        ).strip().upper()
+        if gender not in {"F", "M"}:
+            gender = "Unknown"
 
         customer_lat = transaction.get("customer_lat")
         customer_long = transaction.get("customer_long")
@@ -185,6 +194,8 @@ class FraudPredictor:
             prior_txns_24h = None
         else:
             prior_txns_24h = _to_float(prior_txns_24h, "prior_txns_24h")
+            if prior_txns_24h < 0:
+                raise PredictionError("prior_txns_24h cannot be negative.")
 
         return {
             "customer_id": customer_id,
@@ -267,6 +278,7 @@ class FraudPredictor:
             }
 
         return {
+            "customer_type": "new" if profile is None else "existing",
             "transaction": {
                 **{
                     key: value
