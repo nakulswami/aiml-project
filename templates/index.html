@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justice Chain | Fraud Detection</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif
+        }
+
+        body {
+            background: #0b1220;
+            color: #e5eaf3;
+            display: flex;
+            min-height: 100vh
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #101a2d;
+            padding: 28px 18px;
+            position: fixed;
+            height: 100vh
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 45px
+        }
+
+        .logo span {
+            color: #38bdf8
+        }
+
+        .nav {
+            padding: 14px;
+            margin: 8px 0;
+            border-radius: 9px;
+            color: #9caec6;
+            cursor: pointer
+        }
+
+        .nav.active,
+        .nav:hover {
+            background: #1d2c43;
+            color: #38bdf8
+        }
+
+        .main {
+            margin-left: 245px;
+            padding: 30px;
+            width: calc(100% - 245px)
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px
+        }
+
+        h1 {
+            font-size: 27px
+        }
+
+        .muted {
+            color: #8fa1bb;
+            font-size: 13px;
+            margin-top: 7px
+        }
+
+        .status {
+            background: #102d2b;
+            color: #4ade80;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-size: 13px
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px
+        }
+
+        .card,
+        .panel {
+            background: #121f33;
+            border: 1px solid #23344e;
+            border-radius: 13px;
+            padding: 22px
+        }
+
+        .card p {
+            color: #94a6bf;
+            font-size: 13px
+        }
+
+        .card h2 {
+            font-size: 28px;
+            margin-top: 12px
+        }
+
+        .blue {
+            color: #38bdf8
+        }
+
+        .green {
+            color: #4ade80
+        }
+
+        .red {
+            color: #fb7185
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px
+        }
+
+        .panel h3 {
+            font-size: 17px;
+            margin-bottom: 20px
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            color: #a9b9ce;
+            margin-bottom: 8px
+        }
+
+        input,
+        select {
+            width: 100%;
+            background: #0b1728;
+            border: 1px solid #2a3d59;
+            color: #fff;
+            padding: 12px;
+            border-radius: 7px;
+            outline: none
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #38bdf8
+        }
+
+        .formgrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px
+        }
+
+        .field {
+            margin-bottom: 17px
+        }
+
+        .full {
+            grid-column: 1/-1
+        }
+
+        button {
+            border: 0;
+            border-radius: 8px;
+            background: #0284c7;
+            color: white;
+            padding: 14px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 8px
+        }
+
+        button:hover {
+            background: #0369a1
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 10px;
+            background: #0b1728;
+            border: 1px solid #2a3d59;
+            display: none
+        }
+
+        .result h2 {
+            margin: 8px 0
+        }
+
+        .bar {
+            height: 9px;
+            background: #26364d;
+            border-radius: 20px;
+            margin-top: 12px;
+            overflow: hidden
+        }
+
+        .fill {
+            height: 100%;
+            width: 0;
+            background: #fb7185;
+            transition: width .4s
+        }
+
+        .small {
+            font-size: 12px;
+            color: #91a2bb;
+            margin-top: 10px
+        }
+
+        .activity {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px
+        }
+
+        .activity td {
+            padding: 13px 5px;
+            border-bottom: 1px solid #26364d
+        }
+
+        .tag {
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            background: #30202c;
+            color: #fb7185
+        }
+
+        @media(max-width:900px) {
+            .sidebar {
+                width: 70px;
+                padding: 20px 8px
+            }
+
+            .logo {
+                font-size: 0
+            }
+
+            .logo span {
+                font-size: 20px
+            }
+
+            .nav {
+                font-size: 0;
+                text-align: center
+            }
+
+            .main {
+                margin-left: 70px;
+                width: calc(100% - 70px);
+                padding: 18px
+            }
+
+            .cards {
+                grid-template-columns: 1fr
+            }
+
+            .content {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:550px) {
+            .formgrid {
+                grid-template-columns: 1fr
+            }
+
+            .full {
+                grid-column: auto
+            }
+
+            .top {
+                align-items: flex-start;
+                gap: 12px;
+                flex-direction: column
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="logo">JUSTICE <span>CHAIN.</span></div>
+        <div class="nav active">▦ &nbsp; Overview</div>
+        <div class="nav" onclick="document.getElementById('analyzer').scrollIntoView({behavior:'smooth'})">⌕ &nbsp;
+            Transaction Analysis</div>
+        <div class="nav" onclick="document.getElementById('activity').scrollIntoView({behavior:'smooth'})">◷ &nbsp;
+            Activity</div>
+        <div class="nav">⚙ &nbsp; Settings</div>
+    </aside>
+
+    <main class="main">
+        <header class="top">
+            <div>
+                <h1>Fraud Detection Dashboard</h1>
+                <p class="muted">Monitor and analyze financial transactions in real time.</p>
+            </div>
+            <div class="status">● System Online</div>
+        </header>
+
+        <section class="cards">
+            <div class="card">
+                <p>MODEL STATUS</p>
+                <h2 class="green">Active</h2>
+                <p class="muted">Decision Tree</p>
+            </div>
+            <div class="card">
+                <p>MODEL ACCURACY</p>
+                <h2 class="blue">90.15%</h2>
+                <p class="muted">Test dataset accuracy</p>
+            </div>
+            <div class="card">
+                <p>FRAUD RECALL</p>
+                <h2 class="red">47.67%</h2>
+                <p class="muted">Test dataset recall</p>
+            </div>
+        </section>
+
+        <section class="content">
+            <div class="panel" id="analyzer">
+                <h3>⌕ &nbsp; Analyze Transaction</h3>
+                <p class="muted" style="margin-bottom:22px">Enter the model-ready transaction features below.</p>
+
+                <form id="fraudForm">
+                    <div class="formgrid">
+                        <div class="field">
+                            <label>Transaction Amount (scaled)</label>
+                            <input type="number" step="any" id="amount" required>
+                        </div>
+                        <div class="field">
+                            <label>Transaction Time (scaled)</label>
+                            <input type="number" step="any" id="time" required>
+                        </div>
+                        <div class="field">
+                            <label>Previous Fraud Transactions (scaled)</label>
+                            <input type="number" step="any" id="previous" required>
+                        </div>
+                        <div class="field">
+                            <label>Account Age (scaled)</label>
+                            <input type="number" step="any" id="age" required>
+                        </div>
+                        <div class="field">
+                            <label>Transactions Last 24H (scaled)</label>
+                            <input type="number" step="any" id="count" required>
+                        </div>
+                        <div class="field">
+                            <label>Transaction Type</label>
+                            <select id="type">
+                                <option value="Other">Other / baseline</option>
+                                <option>Bank Transfer</option>
+                                <option>Bill Payment</option>
+                                <option>Online Purchase</option>
+                                <option>Pos Payment</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Device Used</label>
+                            <select id="device">
+                                <option value="Other">Other / baseline</option>
+                                <option>Mobile</option>
+                                <option>Tablet</option>
+                                <option>Unknown Device</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Location</label>
+                            <select id="location">
+                                <option value="Other">Other / baseline</option>
+                                <option>Chicago</option>
+                                <option>Houston</option>
+                                <option>Los Angeles</option>
+                                <option>Miami</option>
+                                <option>New York</option>
+                                <option>San Francisco</option>
+                                <option>Seattle</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Payment Method</label>
+                            <select id="payment">
+                                <option value="Other">Other / baseline</option>
+                                <option>Debit Card</option>
+                                <option>Invalid Method</option>
+                                <option>Net Banking</option>
+                                <option>Upi</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Time Bucket</label>
+                            <select id="bucket">
+                                <option>Morning</option>
+                                <option>Evening</option>
+                                <option>Late Night</option>
+                                <option value="Other">Other / baseline</option>
+                            </select>
+                        </div>
+                        <div class="field full">
+                            <button type="submit" id="submitBtn">ANALYZE TRANSACTION →</button>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="result" id="result">
+                    <p class="muted">PREDICTION RESULT</p>
+                    <h2 id="statusText">--</h2>
+                    <p id="probText">Fraud probability: --</p>
+                    <div class="bar">
+                        <div class="fill" id="probBar"></div>
+                    </div>
+                    <p class="small" id="explanation"></p>
+                </div>
+            </div>
+
+            <div>
+                <div class="panel">
+                    <h3>Model Performance</h3>
+                    <canvas id="chart"></canvas>
+                    <p class="small">Evaluation metrics from the held-out test set.</p>
+                </div>
+                <div class="panel" id="activity" style="margin-top:20px">
+                    <h3>Recent Activity</h3>
+                    <table class="activity" id="activityTable">
+                        <tr>
+                            <td>System initialized</td>
+                            <td class="green">Ready</td>
+                        </tr>
+                        <tr>
+                            <td>Model loaded</td>
+                            <td class="green">Active</td>
+                        </tr>
+                        <tr>
+                            <td>Waiting for transaction</td>
+                            <td class="blue">Pending</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <p class="muted" style="text-align:center;margin:30px 0">JUSTICE CHAIN © 2026 | AI-POWERED FINANCIAL SECURITY
+        </p>
+    </main>
+
+    <script>
+        new Chart(document.getElementById('chart'), {
+            type: 'bar',
+            data: {
+                labels: ['Accuracy', 'Precision', 'Recall', 'F1 Score'],
+                datasets: [{
+                    label: 'Logistic Regression (%)',
+                    data: [90.15, 58.72, 47.67, 8.60],
+                    backgroundColor: ['#38bdf8', '#818cf8', '#4ade80', '#fbbf24'],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, max: 100, ticks: { color: '#94a3b8' }, grid: { color: '#26364d' } },
+                    x: { ticks: { color: '#94a3b8' }, grid: { display: false } }
+                }
+            }
+        });
+
+        function oneHot(value, options) {
+            return options.map(x => value === x);
+        }
+
+        document.getElementById('fraudForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.textContent = 'ANALYZING...';
+
+            const type = document.getElementById('type').value;
+            const device = document.getElementById('device').value;
+            const location = document.getElementById('location').value;
+            const payment = document.getElementById('payment').value;
+            const bucket = document.getElementById('bucket').value;
+
+            const features = [
+                Number(document.getElementById('amount').value),
+                Number(document.getElementById('time').value),
+                Number(document.getElementById('previous').value),
+                Number(document.getElementById('age').value),
+                Number(document.getElementById('count').value),
+
+                ...oneHot(type, ['Bank Transfer', 'Bill Payment', 'Online Purchase', 'Pos Payment']),
+                ...oneHot(device, ['Mobile', 'Tablet', 'Unknown Device']),
+                ...oneHot(location, ['Chicago', 'Houston', 'Los Angeles', 'Miami', 'New York', 'San Francisco', 'Seattle']),
+                ...oneHot(payment, ['Debit Card', 'Invalid Method', 'Net Banking', 'Upi']),
+                ...oneHot(bucket, ['Evening', 'Late Night', 'Morning'])
+            ];
+
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ features })
+                });
+
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.error || 'Prediction failed');
+
+                document.getElementById('result').style.display = 'block';
+                document.getElementById('statusText').textContent = data.status;
+                document.getElementById('statusText').className = data.prediction === 1 ? 'red' : 'green';
+                document.getElementById('probText').textContent = 'Fraud probability: ' + data.fraud_probability + '%';
+                document.getElementById('probBar').style.width = data.fraud_probability + '%';
+                document.getElementById('explanation').textContent =
+                    data.prediction === 1 ? 'Warning: This transaction has been flagged as potentially fraudulent.' : 'This transaction was classified as legitimate by the model.';
+
+                const row = document.getElementById('activityTable').insertRow(0);
+                row.innerHTML = '<td>Transaction analyzed</td><td class="' + (data.prediction === 1 ? 'red' : 'green') + '">' + data.status + '</td>';
+
+            } catch (error) {
+                alert('Error: ' + error.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'ANALYZE TRANSACTION →';
+            }
+        });
+    </script>
+</body>
+
+</html>
