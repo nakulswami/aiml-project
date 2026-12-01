@@ -650,7 +650,7 @@ def chapter_6(b) -> None:
     b.section("6.10", "Behavioural Analysis Results")
     b.p(
         "The mean behavioural deviation score is 49.03 across the test set and 73.47 on fraud rows. "
-        "Table 6.7 shows how often each indicator fired. Merchant unfamiliarity is the most common "
+        "Table 6.8 shows how often each indicator fired. Merchant unfamiliarity is the most common "
         "indicator (23,763 rows, including 107 fraud rows), followed by hour deviation (4,029 rows, 60 "
         "frauds), amount deviation (1,487 rows, 81 frauds), distance deviation (335 rows, 8 frauds) and "
         "velocity (2 rows, 1 fraud). A row can trigger more than one indicator."
