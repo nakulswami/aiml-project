@@ -611,9 +611,10 @@ def build() -> None:
     story.append(
         P(
             "The Isolation Forest is fitted on the 101,069 training rows with 220 trees and contamination 0.01. It "
-            "does not see the fraud label. On the held-out set it flags 293 of 25,268 transactions (1.16%). Among "
-            "the flagged rows, 55.96% are fraud, compared with 0.92% in the rest of the test set. The mean anomaly "
-            "percentile is 92.36 for fraud rows and 50.07 for legitimate rows."
+            "does not see the fraud label. On the held-out set it flags 293 of 25,268 transactions (1.16%). Of the "
+            "109 frauds, 61 are flagged (55.96%); 232 of the 25,159 legitimate transactions are also flagged "
+            "(0.92%). The mean anomaly percentile is 92.36 for fraud rows and 50.07 for legitimate rows; the "
+            "descriptive overlap precision is 0.2082."
         )
     )
     story.append(
@@ -850,7 +851,7 @@ def build() -> None:
         ("What is the difference between ROC-AUC and PR-AUC?",
          "ROC-AUC measures ranking across all thresholds and can look high even when the positive class is rare. PR-AUC focuses on precision and recall for the fraud class, so it is more informative under extreme imbalance."),
         ("Why is Isolation Forest not called a classifier?",
-         "It is trained without fraud labels and only measures how unusual a row is. It flags 1.16% of test rows, and 55.96% of those are fraud. That is useful as a review signal, but it is not a calibrated fraud probability and must not be reported as one."),
+         "It is trained without fraud labels and only measures how unusual a row is. It flags 1.16% of test rows and captures 61 of the 109 frauds (55.96%), but 232 of its 293 alerts are legitimate (precision 20.82%). That is useful as a review signal, but it is not a calibrated fraud probability and must not be reported as one."),
         ("What is the behavioural score?",
          "It compares a transaction with the customer's own training history: amount, hour, location, distance, merchant familiarity, velocity and category. Seven weighted indicators produce a 0–100 score. It is rule-based and interpretable; it is not a second machine-learning model."),
         ("How is the final risk score calculated?",
@@ -930,7 +931,7 @@ def build() -> None:
         ["Random Forest test", "accuracy 99.73% · precision 67.21% · recall 75.23% · F1 71.00% · ROC 99.10% · PR 82.30%"],
         ["Confusion matrix", "TN 25,119 · FP 40 · FN 27 · TP 82"],
         ["Threshold 0.60", "precision 89.16% · recall 67.89% · F1 77.08% · FP 9"],
-        ["Anomaly", "293/25,268 flagged (1.16%); 55.96% fraud among flagged; mean percentile 92.36 vs 50.07"],
+        ["Anomaly", "293/25,268 flagged (1.16%); 61/109 frauds captured (55.96%); 232 legitimate alerts (precision 20.82%); mean percentile 92.36 vs 50.07"],
         ["Behaviour", "Mean score 49.03 overall; 73.47 on fraud rows; 7 weighted indicators"],
         ["Risk weights", "Model 65% · behaviour 25% · anomaly 10% (new customer 86.7/13.3)"],
         ["Risk bands", "Low <25 · Moderate 25–50 · High 50–75 · Critical 75–100"],
