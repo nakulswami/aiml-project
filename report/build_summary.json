@@ -1,0 +1,359 @@
+{
+  "pages": 56,
+  "mismatches": [],
+  "has_old_brand": false,
+  "has_placeholder_title": false,
+  "has_placeholder_guide": false,
+  "has_instruction_line": false,
+  "body_start_pdf_page": 7,
+  "sections": 9,
+  "tables": 22,
+  "inline_shapes": 26,
+  "toc_entries": [
+    {
+      "level": 1,
+      "heading": "1. Introduction",
+      "page": 1
+    },
+    {
+      "level": 2,
+      "heading": "1.1 Background",
+      "page": 1
+    },
+    {
+      "level": 2,
+      "heading": "1.2 Problem Statement",
+      "page": 1
+    },
+    {
+      "level": 2,
+      "heading": "1.3 Objectives of the Project",
+      "page": 2
+    },
+    {
+      "level": 2,
+      "heading": "1.4 Scope and Contributions",
+      "page": 3
+    },
+    {
+      "level": 2,
+      "heading": "1.5 Organisation of the Report",
+      "page": 3
+    },
+    {
+      "level": 1,
+      "heading": "2. Software And Hardware Requirements",
+      "page": 4
+    },
+    {
+      "level": 2,
+      "heading": "2.1 Hardware Requirements",
+      "page": 4
+    },
+    {
+      "level": 2,
+      "heading": "2.2 Software Requirements",
+      "page": 4
+    },
+    {
+      "level": 2,
+      "heading": "2.3 Programming Language, Libraries and Tools",
+      "page": 5
+    },
+    {
+      "level": 2,
+      "heading": "2.4 Requirements Analysis and Feasibility",
+      "page": 5
+    },
+    {
+      "level": 1,
+      "heading": "3. Dataset Description And Preprocessing",
+      "page": 7
+    },
+    {
+      "level": 2,
+      "heading": "3.1 Dataset Source and Description",
+      "page": 7
+    },
+    {
+      "level": 2,
+      "heading": "3.2 Dataset Schema and Target Variable",
+      "page": 7
+    },
+    {
+      "level": 2,
+      "heading": "3.3 Data Cleaning and Preprocessing",
+      "page": 8
+    },
+    {
+      "level": 2,
+      "heading": "3.4 Feature Engineering",
+      "page": 9
+    },
+    {
+      "level": 2,
+      "heading": "3.5 Train-Test Split",
+      "page": 10
+    },
+    {
+      "level": 2,
+      "heading": "3.6 Exploratory Data Analysis and Visualisations",
+      "page": 10
+    },
+    {
+      "level": 2,
+      "heading": "3.7 Key Observations from EDA",
+      "page": 13
+    },
+    {
+      "level": 1,
+      "heading": "4. Methodology And Algorithm Implementation",
+      "page": 15
+    },
+    {
+      "level": 2,
+      "heading": "4.1 Proposed Methodology and Workflow",
+      "page": 15
+    },
+    {
+      "level": 2,
+      "heading": "4.2 Problem Formulation",
+      "page": 16
+    },
+    {
+      "level": 2,
+      "heading": "4.3 Logistic Regression",
+      "page": 16
+    },
+    {
+      "level": 2,
+      "heading": "4.4 Decision Tree",
+      "page": 16
+    },
+    {
+      "level": 2,
+      "heading": "4.5 Random Forest",
+      "page": 17
+    },
+    {
+      "level": 2,
+      "heading": "4.6 Handling Class Imbalance",
+      "page": 17
+    },
+    {
+      "level": 2,
+      "heading": "4.7 Cross-Validation and Model Selection",
+      "page": 17
+    },
+    {
+      "level": 2,
+      "heading": "4.8 Evaluation Metrics",
+      "page": 18
+    },
+    {
+      "level": 2,
+      "heading": "4.9 Isolation Forest for Anomaly Detection",
+      "page": 18
+    },
+    {
+      "level": 2,
+      "heading": "4.10 K-Means Customer Segmentation",
+      "page": 18
+    },
+    {
+      "level": 2,
+      "heading": "4.11 Behavioural Deviation Scoring",
+      "page": 19
+    },
+    {
+      "level": 2,
+      "heading": "4.12 Risk Scoring and Decision Bands",
+      "page": 19
+    },
+    {
+      "level": 2,
+      "heading": "4.13 System Architecture",
+      "page": 20
+    },
+    {
+      "level": 1,
+      "heading": "5. Code Implementation",
+      "page": 21
+    },
+    {
+      "level": 2,
+      "heading": "5.1 Project Structure",
+      "page": 21
+    },
+    {
+      "level": 2,
+      "heading": "5.2 Configuration and Reproducibility",
+      "page": 21
+    },
+    {
+      "level": 2,
+      "heading": "5.3 Data Loading and Cleaning",
+      "page": 22
+    },
+    {
+      "level": 2,
+      "heading": "5.4 Prior-Only Feature Engineering",
+      "page": 22
+    },
+    {
+      "level": 2,
+      "heading": "5.5 Model Training and Selection",
+      "page": 23
+    },
+    {
+      "level": 2,
+      "heading": "5.6 Risk Scoring",
+      "page": 24
+    },
+    {
+      "level": 2,
+      "heading": "5.7 Prediction Path and JSON API",
+      "page": 24
+    },
+    {
+      "level": 2,
+      "heading": "5.8 Database and Audit Trail",
+      "page": 25
+    },
+    {
+      "level": 2,
+      "heading": "5.9 Dashboard Pages and Project Screenshots",
+      "page": 26
+    },
+    {
+      "level": 2,
+      "heading": "5.10 Running the Pipeline and the Application",
+      "page": 33
+    },
+    {
+      "level": 2,
+      "heading": "5.11 Automated Tests",
+      "page": 34
+    },
+    {
+      "level": 1,
+      "heading": "6. Testing And Results",
+      "page": 35
+    },
+    {
+      "level": 2,
+      "heading": "6.1 Testing of the Implemented System",
+      "page": 35
+    },
+    {
+      "level": 2,
+      "heading": "6.2 Cross-Validation Results",
+      "page": 35
+    },
+    {
+      "level": 2,
+      "heading": "6.3 Held-Out Test Results",
+      "page": 36
+    },
+    {
+      "level": 2,
+      "heading": "6.4 Random Forest Confusion Matrix",
+      "page": 36
+    },
+    {
+      "level": 2,
+      "heading": "6.5 ROC and Precision-Recall Curves",
+      "page": 37
+    },
+    {
+      "level": 2,
+      "heading": "6.6 Threshold Sensitivity",
+      "page": 37
+    },
+    {
+      "level": 2,
+      "heading": "6.7 Feature Importance",
+      "page": 38
+    },
+    {
+      "level": 2,
+      "heading": "6.8 Anomaly Detection Results",
+      "page": 39
+    },
+    {
+      "level": 2,
+      "heading": "6.9 Customer Segmentation Results",
+      "page": 40
+    },
+    {
+      "level": 2,
+      "heading": "6.10 Behavioural Analysis Results",
+      "page": 41
+    },
+    {
+      "level": 2,
+      "heading": "6.11 Discussion of Results",
+      "page": 42
+    },
+    {
+      "level": 2,
+      "heading": "6.12 Limitations of the Evaluation",
+      "page": 42
+    },
+    {
+      "level": 1,
+      "heading": "7. Conclusion And Future Scope",
+      "page": 44
+    },
+    {
+      "level": 2,
+      "heading": "7.1 Project Summary and Conclusion",
+      "page": 44
+    },
+    {
+      "level": 2,
+      "heading": "7.2 Key Contributions",
+      "page": 44
+    },
+    {
+      "level": 2,
+      "heading": "7.3 Limitations",
+      "page": 45
+    },
+    {
+      "level": 2,
+      "heading": "7.4 Possible Future Improvements",
+      "page": 45
+    },
+    {
+      "level": 2,
+      "heading": "7.5 Conclusion",
+      "page": 46
+    },
+    {
+      "level": 1,
+      "heading": "8. Appendix/References",
+      "page": 47
+    },
+    {
+      "level": 2,
+      "heading": "8.1 References",
+      "page": 47
+    },
+    {
+      "level": 2,
+      "heading": "8.2 Appendix A - Example API Response",
+      "page": 47
+    },
+    {
+      "level": 2,
+      "heading": "8.3 Appendix B - Artifact Inventory",
+      "page": 48
+    },
+    {
+      "level": 2,
+      "heading": "8.4 Appendix C - Ethical and Data-Use Statement",
+      "page": 49
+    }
+  ]
+}

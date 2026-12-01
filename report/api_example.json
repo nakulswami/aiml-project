@@ -1,0 +1,111 @@
+﻿{
+    "anomaly":  {
+                    "flagged":  false,
+                    "note":  "Isolation Forest percentile against the training distribution; higher means more unusual.",
+                    "raw_score":  0.407825,
+                    "score":  83.3
+                },
+    "behaviour":  {
+                      "has_history":  false,
+                      "indicators":  [
+
+                                     ],
+                      "note":  "Not enough historical transactions for a reliable behavioural comparison. The model and anomaly signals are still used.",
+                      "score":  0.0
+                  },
+    "customer":  null,
+    "customer_type":  "new",
+    "disclaimer":  "Academic prototype trained on a public synthetic dataset. Not a production fraud decision.",
+    "explanation":  {
+                        "baseline_probability":  0.28117,
+                        "method":  "Occlusion sensitivity: each feature is replaced with a typical training value and the change in predicted fraud probability is measured. This is a local sensitivity check, not a causal claim.",
+                        "top_contributions":  [
+                                                  {
+                                                      "direction":  "increases risk",
+                                                      "feature":  "amount_log",
+                                                      "label":  "Amount log",
+                                                      "probability_change":  0.142191,
+                                                      "typical_value":  3.8457,
+                                                      "value":  6.6606
+                                                  },
+                                                  {
+                                                      "direction":  "increases risk",
+                                                      "feature":  "amount",
+                                                      "label":  "Amount",
+                                                      "probability_change":  0.126979,
+                                                      "typical_value":  45.79,
+                                                      "value":  780.0
+                                                  },
+                                                  {
+                                                      "direction":  "increases risk",
+                                                      "feature":  "prior_txn_count",
+                                                      "label":  "Prior txn count",
+                                                      "probability_change":  0.051651,
+                                                      "typical_value":  721.0,
+                                                      "value":  0.0
+                                                  },
+                                                  {
+                                                      "direction":  "reduces risk",
+                                                      "feature":  "txn_velocity_24h",
+                                                      "label":  "Txn velocity 24h",
+                                                      "probability_change":  -0.026792,
+                                                      "typical_value":  4.0,
+                                                      "value":  0.0
+                                                  },
+                                                  {
+                                                      "direction":  "reduces risk",
+                                                      "feature":  "merchant_category",
+                                                      "label":  "Merchant category",
+                                                      "probability_change":  -0.01764,
+                                                      "typical_value":  "gas_transport",
+                                                      "value":  "shopping_net"
+                                                  },
+                                                  {
+                                                      "direction":  "increases risk",
+                                                      "feature":  "has_history",
+                                                      "label":  "Has history",
+                                                      "probability_change":  0.00904,
+                                                      "typical_value":  1.0,
+                                                      "value":  0
+                                                  }
+                                              ]
+                    },
+    "prediction":  {
+                       "decision_threshold":  0.5,
+                       "fraud_probability":  0.28117,
+                       "model_name":  "Random Forest",
+                       "predicted_fraud":  false
+                   },
+    "risk":  {
+                 "action":  "Monitor",
+                 "band":  "Moderate",
+                 "components":  {
+                                    "anomaly_score":  83.3,
+                                    "behaviour_score":  0.0,
+                                    "model_component":  28.1,
+                                    "model_probability":  0.28117
+                                },
+                 "escalation":  [
+
+                                ],
+                 "method":  "New customer: no behavioural baseline. Model probability (86.7%) and anomaly percentile (13.3%) are reweighted. Not a calibrated probability.",
+                 "predicted_fraud":  false,
+                 "score":  35.5,
+                 "weights_used":  {
+                                      "anomaly":  0.1333,
+                                      "behaviour":  0.0,
+                                      "model":  0.8667
+                                  }
+             },
+    "transaction":  {
+                        "amount":  780.0,
+                        "city":  "Austin",
+                        "customer_age":  29.0,
+                        "customer_id":  "REPORT-DEMO-001",
+                        "gender":  "F",
+                        "merchant":  "Northline Electronics",
+                        "merchant_category":  "shopping_net",
+                        "state":  "TX",
+                        "timestamp":  "2026-12-01T09:30:00"
+                    }
+}
