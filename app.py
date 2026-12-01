@@ -1,4 +1,4 @@
-"""FraudShield AI - Flask dashboard.
+"""Justice Chain - Flask dashboard.
 
 Pages
 -----

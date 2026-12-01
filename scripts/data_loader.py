@@ -1,4 +1,4 @@
-"""Dataset loading and validation for FraudShield AI."""
+"""Dataset loading and validation for Justice Chain."""
 
 from __future__ import annotations
 

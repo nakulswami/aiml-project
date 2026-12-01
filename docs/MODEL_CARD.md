@@ -1,4 +1,4 @@
-# Model card — FraudShield AI
+# Model card — Justice Chain
 
 ## Model details
 

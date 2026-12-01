@@ -1,4 +1,4 @@
-/* FraudShield AI - small progressive enhancements */
+/* Justice Chain - small progressive enhancements */
 (function () {
     "use strict";
 

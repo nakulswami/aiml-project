@@ -1,4 +1,4 @@
-"""Feature engineering for FraudShield AI.
+"""Feature engineering for Justice Chain.
 
 Historical features are calculated from **prior transactions only**.  For row
 *t* the expanding statistics use rows 0..t-1 for that customer, never row *t*

@@ -1,4 +1,4 @@
-"""Shared pytest fixtures for FraudShield AI."""
+"""Shared pytest fixtures for Justice Chain."""
 
 from __future__ import annotations
 

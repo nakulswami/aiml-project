@@ -1,8 +1,8 @@
-# FraudShield AI
+# Justice Chain
 
 **Explainable credit-card fraud detection with a reproducible public-data pipeline and a Flask dashboard.**
 
-FraudShield AI is an academic end-to-end project: it downloads a public fraud dataset, builds a
+Justice Chain is an academic end-to-end project: it downloads a public fraud dataset, builds a
 reproducible customer-level sample, engineers **prior-only** behavioural features, trains and
 compares three classifiers, adds unsupervised anomaly detection and customer profiles, and serves
 the results through an interactive dashboard with prediction history and local explanations.

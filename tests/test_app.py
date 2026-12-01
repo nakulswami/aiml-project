@@ -15,7 +15,7 @@ def test_main_pages_render(client) -> None:
     ]:
         response = client.get(path)
         assert response.status_code == 200, path
-        assert b"FraudShield" in response.data or b"Fraud" in response.data
+        assert b"Justice Chain" in response.data or b"Fraud" in response.data
 
 
 def test_example_prefill_renders(client) -> None:

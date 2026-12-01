@@ -1,4 +1,4 @@
-"""Run the complete FraudShield AI offline pipeline.
+"""Run the complete Justice Chain offline pipeline.
 
 Usage
 -----
@@ -90,7 +90,7 @@ def run_pipeline() -> dict[str, Any]:
         print(f"  [{timings[name]:>7.2f}s] {name}")
 
     print("=" * 72)
-    print("FraudShield AI - offline pipeline")
+    print("Justice Chain - offline pipeline")
     print("=" * 72)
 
     # 1. Load and validate -------------------------------------------------

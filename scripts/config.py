@@ -1,4 +1,4 @@
-"""Central configuration for FraudShield AI.
+"""Central configuration for Justice Chain.
 
 All paths are built with pathlib so the project runs on Windows, macOS and
 Linux.  Model thresholds, risk weights and feature lists live here so they can
